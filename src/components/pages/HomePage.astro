@@ -167,14 +167,18 @@ const [firstName, ...lastNameParts] = profile.name.split(' ');
         <p>{paragraph}</p>
       ))}
     </div>
-    <p class="section__more section__more--row">
-      <a href={href(`${localizedPath('/work/', language)}#career`)}>
-        {copy.pages.home.more.career}
-      </a>
-      <a href={href(`${localizedPath('/work/', language)}#ventures`)}>
-        {copy.pages.home.more.ventures}
-      </a>
-    </p>
+    <ul class="section__more section__more--row" role="list">
+      <li>
+        <a href={href(`${localizedPath('/work/', language)}#career`)}>
+          {copy.pages.home.more.career}
+        </a>
+      </li>
+      <li>
+        <a href={href(`${localizedPath('/work/', language)}#ventures`)}>
+          {copy.pages.home.more.ventures}
+        </a>
+      </li>
+    </ul>
   </section>
 
   <section class="section container" aria-labelledby="talks">

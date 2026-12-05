@@ -16,6 +16,25 @@ export function toArticleResource(article: Article): ArticleResource {
   return articleResourceSchema.parse(article);
 }
 
+/**
+ * Drops `default` from the properties. The published files always contain
+ * every property, so those are required, and a default on a required
+ * property has no effect.
+ */
+function withoutDefaults(jsonSchema: Record<string, unknown>): Record<string, unknown> {
+  const properties = jsonSchema['properties'];
+  if (!properties || typeof properties !== 'object') return jsonSchema;
+  const cleaned = Object.fromEntries(
+    Object.entries(properties as Record<string, Record<string, unknown>>).map(
+      ([name, property]) => [
+        name,
+        Object.fromEntries(Object.entries(property).filter(([key]) => key !== 'default')),
+      ],
+    ),
+  );
+  return { ...jsonSchema, properties: cleaned };
+}
+
 function toComponentSchema(schema: z.ZodType, description: string): Record<string, unknown> {
   // OpenAPI 3.2, like 3.1, uses JSON Schema 2020-12, which is what zod emits. The $schema
   // keyword is implied by the OAS document, so it is dropped here.
@@ -23,7 +42,7 @@ function toComponentSchema(schema: z.ZodType, description: string): Record<strin
     ...(z.toJSONSchema(schema, { io: 'output' }) as Record<string, unknown>),
   };
   delete jsonSchema['$schema'];
-  return { ...jsonSchema, description };
+  return { ...withoutDefaults(jsonSchema), description };
 }
 
 const collectionResponse = (schemaName: string, description: string): Record<string, unknown> => ({
@@ -39,7 +58,11 @@ const collectionResponse = (schemaName: string, description: string): Record<str
  * OpenAPI 3.2 description of the static API. Component schemas are generated
  * from the same zod schemas that validate the content, so they cannot drift.
  */
-export function buildOpenApiDocument(): Record<string, unknown> {
+/**
+ * `serverUrl` is relative to where the document is served: "." next to the
+ * files in /api/, "./api" for the copy at the site root.
+ */
+export function buildOpenApiDocument(serverUrl = '.'): Record<string, unknown> {
   return {
     openapi: '3.2.0',
     info: {
@@ -50,7 +73,7 @@ export function buildOpenApiDocument(): Record<string, unknown> {
         'Files are generated at build time; there are no query parameters.',
       contact: { name: 'vanhees.tech', url: 'https://vanhees.tech' },
     },
-    servers: [{ url: './', description: 'Relative to this document' }],
+    servers: [{ url: serverUrl, description: 'Relative to this document' }],
     paths: {
       '/talks.json': {
         get: {

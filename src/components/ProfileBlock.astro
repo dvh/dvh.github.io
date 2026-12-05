@@ -29,8 +29,14 @@ const yamlHtml = buildProfileYamlHtml(profile);
   <pre class="profile__code"><code set:html={yamlHtml} /></pre>
   <figcaption class="profile__caption">
     <span class="profile__caption-label">{copies[language].ui.alsoAs}</span>
-    <a href={href('/llms.txt')}>llms.txt</a>
-    <a href={href('/api/openapi.json')}>openapi.json</a>
+    <ul class="profile__formats" role="list">
+      <li>
+        <a href={href('/llms.txt')}>llms.txt</a>
+      </li>
+      <li>
+        <a href={href('/api/openapi.json')}>openapi.json</a>
+      </li>
+    </ul>
   </figcaption>
 </figure>
 
@@ -150,6 +156,12 @@ const yamlHtml = buildProfileYamlHtml(profile);
 
   .profile__caption-label {
     white-space: nowrap;
+  }
+
+  /* A list, so the links do not run into the label or each other as text. */
+  .profile__formats {
+    display: flex;
+    gap: var(--space-3);
   }
 
   .profile__caption a {

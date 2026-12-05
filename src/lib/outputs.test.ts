@@ -65,6 +65,25 @@ describe('OpenAPI description matches the served JSON', () => {
   it('declares OpenAPI 3.2', () => {
     expect(buildOpenApiDocument().openapi).toBe('3.2.0');
   });
+
+  it('has a server that joins cleanly with the paths', () => {
+    const document = buildOpenApiDocument() as { servers: { url: string }[]; paths: object };
+    expect(document.servers[0]?.url).toBe('.');
+    expect(Object.keys(document.paths).every((path) => path.startsWith('/'))).toBe(true);
+  });
+
+  it('puts no default on a property that is required', () => {
+    const document = buildOpenApiDocument() as {
+      components: {
+        schemas: Record<string, { required?: string[]; properties?: Record<string, object> }>;
+      };
+    };
+    for (const schema of Object.values(document.components.schemas)) {
+      for (const name of schema.required ?? []) {
+        expect(schema.properties?.[name]).not.toHaveProperty('default');
+      }
+    }
+  });
 });
 
 describe('JSON-LD', () => {
