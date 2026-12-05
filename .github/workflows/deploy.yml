@@ -1,6 +1,8 @@
 # Builds the site and deploys it to GitHub Pages.
 # Enable it in the repository: Settings > Pages > Source: GitHub Actions.
 # Production is https://vanhees.tech at the root, which needs no variables.
+# Until that domain points here, the repository variable SITE_URL is
+# https://dvh.github.io, so canonical and absolute URLs match where the site runs.
 # For a project site without the custom domain, set repository variables
 # (Settings > Variables): SITE_URL=https://<user>.github.io BASE_PATH=/<repo>
 name: Deploy to GitHub Pages
@@ -26,11 +28,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
@@ -38,7 +40,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://vanhees.tech' }}
           BASE_PATH: ${{ vars.BASE_PATH || '/' }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -50,4 +52,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
