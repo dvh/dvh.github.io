@@ -1,0 +1,39 @@
+---
+/**
+ * The top of a page other than home: the stage, the request label with the
+ * page title, and one lead paragraph. One set of values for every such page.
+ * A page may add a short summary under the lead through the slot.
+ */
+import SectionHeading from './SectionHeading.astro';
+import Stage from './Stage.astro';
+
+interface Props {
+  path: string;
+  title: string;
+  intro: string;
+}
+const { path, title, intro } = Astro.props;
+---
+
+<Stage>
+  <header class="container page-header">
+    <SectionHeading path={path} id="page-title" level="h1">
+      {title}
+    </SectionHeading>
+    <p class="page-header__intro">{intro}</p>
+    <slot />
+  </header>
+</Stage>
+
+<style>
+  .page-header {
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .page-header__intro {
+    margin-top: var(--space-4);
+    max-width: 60ch;
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,135 @@
+/*
+ * Design tokens. The only file that holds colours, font stacks, radii and shadows.
+ * Components reference these variables and contain no visual values themselves.
+ *
+ * Theme decision: dark only, whatever the visitor's prefers-color-scheme. The
+ * palette is checked for WCAG AA contrast in src/styles/tokens.test.ts.
+ *
+ * Red is the primary accent (links, rules, focus of attention). Green marks state
+ * (upcoming, available). Neither carries meaning on its own: every coloured state
+ * also has a text label.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Colour: dark (default) */
+  --color-bg: #08090b;
+  --color-surface: #111318;
+  --color-text: #eef1f5;
+  --color-text-muted: #9aa3b0;
+  --color-primary: #ff4d5e;
+  --color-primary-contrast: #08090b;
+  --color-accent: #3ddc97;
+  --color-border: #262a33;
+  --color-focus: #3ddc97;
+
+  /* Status */
+  --color-success: #3ddc97;
+  /* Deliberately not yellow or amber: the brief rules out anything yellowish. */
+  --color-warning: #ff7a8a;
+  --color-danger: #ff4d5e;
+  --color-info: #7cb7ff;
+
+  /* Code / spec blocks */
+  --color-code-bg: #0c0e12;
+  --color-code-text: #eef1f5;
+  --color-code-key: #ff7d8a;
+  --color-code-punctuation: #8b94a3;
+  --color-code-success: #3ddc97;
+  /* Rendered diagrams are drawn for a white page; they keep it in both themes. */
+  --color-diagram-bg: #ffffff;
+
+  /* Typography: system stacks, no webfonts */
+  --font-heading:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  --font-body:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.025em;
+  --tracking-label: 0.08em;
+
+  /* Space: 4 / 8 / 16 / 24 / 32 / 48 / 72 / 112 px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4.5rem;
+  --space-8: 7rem;
+
+  /* Layout */
+  --measure: 68ch;
+  --container: 72rem;
+  --logo-height: 1.75rem;
+  /* Hero portrait: next to the location on small screens, a column on wide ones. */
+  --portrait-size-compact: clamp(4.5rem, 22vw, 7rem);
+  --logo-height-compact: 1.375rem;
+
+  /* Shape */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --rule-width: 2px;
+
+  /* Shadow (dark theme: barely visible, the border does the work) */
+  --shadow-sm: 0 1px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.45);
+
+  /* Placeholder hatch for images that are still to come */
+  --placeholder-stripe: rgb(255 255 255 / 0.04);
+
+  /* Hero: precision grid and glows */
+  --color-grid: rgb(154 163 176 / 0.09);
+  --grid-size: 48px;
+  --glow-primary: rgb(255 77 94 / 0.22);
+  --glow-accent: rgb(61 220 151 / 0.16);
+  /* The signature rule: red request in, green response out. */
+  --gradient-signature: linear-gradient(
+    90deg,
+    var(--color-primary),
+    transparent 60%,
+    var(--color-accent)
+  );
+  --shadow-glow: 0 0 0 1px rgb(255 77 94 / 0.25), 0 24px 80px -24px rgb(255 77 94 / 0.35);
+  --text-display: clamp(3.25rem, 1rem + 8vw, 7.25rem);
+  --tracking-display: -0.045em;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-reveal: 900ms;
+  --stagger: 70ms;
+  --line-step: 90ms;
+  --duration-name-line: 550ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-reveal: 0ms;
+    --stagger: 0ms;
+    --line-step: 0ms;
+    --duration-name-line: 0ms;
+  }
+}

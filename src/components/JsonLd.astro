@@ -1,0 +1,10 @@
+---
+import { serializeJsonLd } from '../lib/jsonld';
+
+interface Props {
+  data: Record<string, unknown>;
+}
+const { data } = Astro.props;
+---
+
+<script is:inline type="application/ld+json" set:html={serializeJsonLd(data)} />

@@ -1,0 +1,134 @@
+---
+import Chip from './Chip.astro';
+import LinkList from './LinkList.astro';
+import Todo from './Todo.astro';
+import { copies } from '../lib/data';
+import { formatPartialDate, isUpcoming } from '../lib/dates';
+import type { Language } from '../lib/i18n';
+import type { Talk } from '../lib/schemas';
+
+interface Props {
+  talk: Talk;
+  today: string;
+  headingLevel?: 'h3' | 'h4';
+  language?: Language;
+  /** Off in a list where only some talks have one, so every row has the same shape. */
+  showsDescription?: boolean;
+}
+const { talk, today, headingLevel = 'h3', language = 'en', showsDescription = true } = Astro.props;
+const Heading = headingLevel;
+const upcoming = isUpcoming(talk.date, today);
+const meta = [talk.location, talk.track].filter(Boolean).join(' · ');
+// What the heading says: the talk titles, else the description, else the event itself.
+const isEventTheHeading = talk.titles.length === 0 && !talk.description;
+const headings = talk.titles.length > 0 ? talk.titles : [talk.description ?? talk.event];
+const isDescriptionTheHeading = talk.titles.length === 0 && Boolean(talk.description);
+---
+
+<div class="talk-wrapper">
+  <article class:list={['talk', { 'talk--upcoming': upcoming }]}>
+    <div class="talk__when">
+      {talk.date && <time datetime={talk.date}>{formatPartialDate(talk.date, language)}</time>}
+    </div>
+    <div class="talk__body">
+      {(!isEventTheHeading || upcoming) && (
+        <p class="talk__event">
+          {!isEventTheHeading && <span>{talk.event}</span>}
+          {upcoming && <Chip variant="upcoming">{copies[language].ui.upcoming}</Chip>}
+        </p>
+      )}
+      {headings.map((heading) => (
+        <Heading
+          class:list={['talk__title', { 'talk__title--description': isDescriptionTheHeading }]}
+        >
+          {heading}
+        </Heading>
+      ))}
+      {showsDescription && talk.titles.length > 0 && talk.description && (
+        <p class="talk__description">{talk.description}</p>
+      )}
+      {meta && <p class="talk__meta">{meta}</p>}
+      <LinkList links={talk.links} />
+      {talk.todos.length > 0 && (
+        <p class="talk__todos">
+          {talk.todos.map((todo) => (
+            <Todo what={todo} />
+          ))}
+        </p>
+      )}
+    </div>
+  </article>
+</div>
+
+<style>
+  .talk {
+    display: grid;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Container query: the item sits both in full-width lists and in half-width columns. */
+  .talk-wrapper {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 34rem) {
+    .talk {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+
+  .talk--upcoming {
+    border-top: var(--rule-width) solid var(--color-accent);
+  }
+
+  .talk__when {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding-top: 0.15em;
+  }
+
+  .talk__body {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .talk__event {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .talk__title + .talk__title {
+    margin-top: var(--space-2);
+  }
+
+  .talk__title {
+    font-size: var(--text-lg);
+    max-width: 40ch;
+  }
+
+  .talk__title--description {
+    font-weight: var(--weight-medium);
+  }
+
+  .talk__description,
+  .talk__meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    max-width: var(--measure);
+  }
+
+  .talk__todos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

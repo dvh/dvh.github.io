@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import JsonLd from '../components/JsonLd.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { copies, profile } from '../lib/data';
+import { LANGUAGES, localizedPath, type Language } from '../lib/i18n';
+import { buildOrganization, buildPerson, buildWebSite, wrapGraph } from '../lib/jsonld';
+import { absoluteUrl, href } from '../lib/paths';
+
+interface Props {
+  title?: string;
+  description: string;
+  /** Extra JSON-LD nodes for this page, added to the graph next to the Person. */
+  structuredData?: Record<string, unknown>[];
+  /** Language of the page content. */
+  lang?: Language;
+  /** Canonical URL when it is not this page, e.g. the original of a copied post. */
+  canonicalUrl?: string | undefined;
+  /**
+   * Site path without language prefix, for pages that exist in every language
+   * ("/work/"). Drives hreflang and the language switch; without it the switch
+   * leads to the home page of the other language.
+   */
+  translatedPath?: string;
+  ogType?: 'website' | 'article';
+  /** False for pages search engines should skip, such as the 404 and the styleguide. */
+  isIndexable?: boolean;
+}
+const {
+  title,
+  description,
+  structuredData = [],
+  lang = 'en',
+  canonicalUrl,
+  translatedPath,
+  ogType = 'website',
+  isIndexable = true,
+} = Astro.props;
+const siteName = profile.company.name;
+const ui = copies[lang].ui;
+const fullTitle = `${title ?? ui.homeTitle} | ${siteName}`;
+const languageLinks = LANGUAGES.map((language) => ({
+  language,
+  path: localizedPath(translatedPath ?? '/', language),
+}));
+// Astro.url.pathname already contains the base path, so resolve it against the site origin.
+const selfUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const canonical = isIndexable ? (canonicalUrl ?? selfUrl) : undefined;
+// The portrait doubles as the share image: square, so the summary card.
+const shareImageUrl = absoluteUrl('/photos/portrait.jpg');
+const siteUrl = absoluteUrl('/');
+const graph = wrapGraph([
+  buildWebSite(profile, siteUrl),
+  buildOrganization(profile, siteUrl),
+  buildPerson(profile, siteUrl),
+  ...structuredData,
+]);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!isIndexable && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {translatedPath &&
+      languageLinks.map((link) => (
+        <link
+          rel="alternate"
+          hreflang={link.language}
+          href={absoluteUrl(link.path) ?? href(link.path)}
+        />
+      ))}
+    {translatedPath && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={
+          absoluteUrl(localizedPath(translatedPath, 'en')) ??
+          href(localizedPath(translatedPath, 'en'))
+        }
+      />
+    )}
+    <link rel="sitemap" type="application/xml" href={href('/sitemap.xml')} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={href('/llms.txt')} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    {selfUrl && <meta property="og:url" content={selfUrl} />}
+    <meta property="og:locale" content={lang === 'nl' ? 'nl_NL' : 'en_GB'} />
+    {shareImageUrl && (
+      <>
+        <meta property="og:image" content={shareImageUrl} />
+        <meta property="og:image:width" content="460" />
+        <meta property="og:image:height" content="460" />
+        <meta property="og:image:alt" content={profile.name} />
+      </>
+    )}
+    <meta name="twitter:card" content="summary" />
+    <JsonLd data={graph} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {ui.skipLink}
+    </a>
+    <SiteHeader language={lang} languageLinks={languageLinks} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter language={lang} />
+  </body>
+</html>

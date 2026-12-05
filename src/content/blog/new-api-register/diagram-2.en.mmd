@@ -1,0 +1,13 @@
+flowchart LR
+ subgraph s2["End-of-Life"]
+        D["Deprecated"] --> S["Sunset"] --> R["Retired"]
+  end
+    A["Active"] --> D
+
+    style D fill:#FF6D00,color:#ffffff
+    style S fill:#D50000,color:#ffffff
+    style R fill:#000000,color:#ffffff
+    style A fill:#00C853,color:#ffffff
+    linkStyle 2 stroke:#00C853,fill:none
+    linkStyle 0 stroke:#FF6D00,fill:none
+    linkStyle 1 stroke:#D50000,fill:none

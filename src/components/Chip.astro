@@ -1,0 +1,60 @@
+---
+/**
+ * Small status label. Every variant carries its meaning in text; colour and
+ * border style only reinforce it.
+ */
+interface Props {
+  variant?: 'neutral' | 'upcoming' | 'live' | 'todo';
+}
+const { variant = 'neutral' } = Astro.props;
+---
+
+<span class:list={['chip', `chip--${variant}`]}>
+  <slot />
+</span>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0.1em 0.55em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  /* Green state: something that is on (upcoming, live). */
+  .chip--upcoming,
+  .chip--live {
+    border-color: currentColor;
+    color: var(--color-accent);
+    font-weight: var(--weight-bold);
+  }
+
+  .chip--upcoming::before,
+  .chip--live::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Neutral on purpose: the dashed border and the "TODO:" text carry the meaning. */
+  .chip--todo {
+    border-style: dashed;
+    border-color: var(--color-text-muted);
+    color: var(--color-text);
+    text-transform: none;
+    letter-spacing: normal;
+    /* TODO texts can be long; let them wrap on narrow screens. */
+    white-space: normal;
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+import Logo from './Logo.astro';
+import { copies, profile } from '../lib/data';
+import { localizedPath, parseLocalizedPath, type Language } from '../lib/i18n';
+import { href } from '../lib/paths';
+
+interface Props {
+  language: Language;
+  /** The current page in every language (or each language's home page). */
+  languageLinks: { language: Language; path: string }[];
+}
+const { language, languageLinks } = Astro.props;
+const ui = copies[language].ui;
+const NAVIGATION = [
+  { label: ui.nav.work, path: '/work/' },
+  { label: ui.nav.blog, path: '/blog/' },
+];
+
+// The current page, without base path and language prefix, to mark the nav item.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const currentPath = parseLocalizedPath(pathname.slice(base.length) || '/').path;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a
+      class="site-header__home"
+      href={href(localizedPath('/', language))}
+      aria-label={`${profile.company.name}, ${ui.homeLabel}`}
+    >
+      <Logo label="" />
+    </a>
+    <div class="site-header__menus">
+      <nav aria-label={ui.navLabel}>
+        <ul class="site-header__nav" role="list">
+          {NAVIGATION.map((item) => (
+            <li>
+              <a
+                href={href(localizedPath(item.path, language))}
+                aria-current={currentPath.startsWith(item.path) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label={ui.languageLabel}>
+        <ul class="site-header__languages" role="list">
+          {languageLinks.map((link) => (
+            <li>
+              <a
+                href={href(link.path)}
+                hreflang={link.language}
+                lang={link.language}
+                aria-label={ui.languageNames[link.language]}
+                aria-current={link.language === language ? 'true' : undefined}
+              >
+                {link.language.toUpperCase()}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    min-height: 4rem;
+    padding-block: var(--space-1);
+  }
+
+  .site-header__home {
+    display: inline-flex;
+    padding-block: var(--space-2);
+  }
+
+  .site-header__nav {
+    display: flex;
+    gap: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .site-header__nav a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-1);
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: var(--rule-width) solid transparent;
+  }
+
+  .site-header__nav a:hover {
+    border-bottom-color: var(--color-border);
+  }
+
+  .site-header__nav a[aria-current='page'] {
+    border-bottom-color: var(--color-primary);
+  }
+
+  /* Every item reserves the slash, so marking one as current moves nothing. */
+  .site-header__nav a::before {
+    content: '/';
+    color: transparent;
+  }
+
+  .site-header__nav a[aria-current='page']::before {
+    color: var(--color-primary);
+  }
+
+  .site-header__menus {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+  }
+
+  /* Two short codes, set apart from the main navigation by a rule. */
+  .site-header__languages {
+    display: flex;
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .site-header__languages a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-1);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border-bottom: var(--rule-width) solid transparent;
+  }
+
+  .site-header__languages a:hover {
+    color: var(--color-text);
+  }
+
+  .site-header__languages a[aria-current='true'] {
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
+  }
+
+  @media (min-width: 40rem) {
+    .site-header__nav {
+      gap: var(--space-3);
+    }
+
+    .site-header__nav a {
+      padding-inline: var(--space-2);
+    }
+  }
+</style>

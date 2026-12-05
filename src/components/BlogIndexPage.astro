@@ -1,0 +1,101 @@
+---
+/**
+ * The blog overview in one language: posts with a copy on this site first, then
+ * the articles that only exist at their original publisher.
+ */
+import ArticleItem from './ArticleItem.astro';
+import PageHeader from './PageHeader.astro';
+import Base from '../layouts/Base.astro';
+import { blogIndexPath, blogPostPath, type BlogLanguage } from '../lib/blog';
+import { getBlogPosts } from '../lib/blog-content';
+import { articles, copies } from '../lib/data';
+import { buildBlogPosting } from '../lib/jsonld';
+import { absoluteUrl, href } from '../lib/paths';
+
+interface Props {
+  language: BlogLanguage;
+}
+const { language } = Astro.props;
+const text = copies[language].pages.blog;
+const posts = await getBlogPosts();
+const postSlugs = new Set(posts.map((post) => post.slug));
+const elsewhere = articles.filter((article) => !postSlugs.has(article.id));
+const siteUrl = absoluteUrl('/');
+const structuredData = posts.map((post) => {
+  const version = post.versions[language];
+  return buildBlogPosting(
+    {
+      article: post.article,
+      title: version.title,
+      language,
+      isOriginal: version.isOriginal,
+      url: absoluteUrl(blogPostPath(post.slug, language)),
+    },
+    siteUrl,
+  );
+});
+---
+
+<Base
+  title={text.title}
+  description={text.description}
+  lang={language}
+  structuredData={structuredData}
+  translatedPath="/blog/"
+>
+  <PageHeader path={blogIndexPath(language)} title={text.title} intro={text.intro} />
+  <div class="container page">
+    <section aria-labelledby="posts">
+      <h2 id="posts" class="visually-hidden">
+        {text.postsHeading}
+      </h2>
+      {posts.map((post) => {
+        const version = post.versions[language];
+        return (
+          <ArticleItem
+            article={post.article}
+            headingLevel="h3"
+            language={language}
+            localCopy={{
+              href: href(blogPostPath(post.slug, language)),
+              title: version.title,
+              language,
+              label: version.isOriginal ? undefined : text.translatedLabel,
+            }}
+          />
+        );
+      })}
+    </section>
+
+    {elsewhere.length > 0 && (
+      <section class="group" aria-labelledby="elsewhere">
+        <h2 id="elsewhere" class="group__title label">
+          {text.elsewhereHeading}
+        </h2>
+        <p class="group__note muted measure">{text.elsewhereNote}</p>
+        {elsewhere.map((article) => (
+          <ArticleItem article={article} language={language} />
+        ))}
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: var(--space-5);
+  }
+
+  .group {
+    margin-top: var(--space-7);
+  }
+
+  .group__title {
+    margin-bottom: var(--space-3);
+  }
+
+  .group__note {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+  }
+</style>

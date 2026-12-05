@@ -1,0 +1,52 @@
+---
+import type { Link } from '../lib/schemas';
+/** Inline list of external links, e.g. slides and session pages. */
+interface Props {
+  links: readonly Link[];
+}
+const { links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <ul class="link-list" role="list">
+    {links.map((link) => (
+      <li>
+        <a href={link.url} rel="noopener">
+          {link.label}
+          <span class="link-list__arrow" aria-hidden="true">
+            {' '}
+            ↗
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  /* Quieter than the item title: muted text, red arrow, underline on hover. The
+     mono face and the arrow mark these as links without relying on colour. */
+  .link-list a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .link-list a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .link-list__arrow {
+    color: var(--color-primary);
+  }
+</style>

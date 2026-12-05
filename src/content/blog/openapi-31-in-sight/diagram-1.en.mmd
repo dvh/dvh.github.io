@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    Client->>API: POST /afbeeldingen image.png
+    API->>Client: 202 Accepted
+    API->>API: process image.png
+    API->>Client: POST /callback-url processed_image.png
+    Client->>API: 200 OK

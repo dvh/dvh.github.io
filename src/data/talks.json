@@ -1,0 +1,184 @@
+[
+  {
+    "id": "fost-paris-2026",
+    "event": "FOST Paris 2026",
+    "scope": "international",
+    "date": "2026-12-03",
+    "location": "Paris",
+    "track": "Europe API track",
+    "titles": ["From Prompt to Production: A Compliant-by-Design Toolchain for Government APIs"],
+    "description": "How the Dutch government's API registers and tools chain together into compliant APIs, and the OpenLint launch.",
+    "links": [
+      {
+        "label": "Slides",
+        "url": "https://dvh.github.io/slideshows/20261203-fost",
+        "kind": "slides"
+      }
+    ],
+    "isHighlight": true
+  },
+  {
+    "id": "fost-munich-2026",
+    "event": "FOST Munich 2026",
+    "scope": "international",
+    "date": "2026-07",
+    "location": "Munich",
+    "titles": ["Building the Front Door to Dutch Government APIs, Schemas and AI"],
+    "links": [
+      {
+        "label": "Slides",
+        "url": "https://dvh.github.io/slideshows/20260709-fost",
+        "kind": "slides"
+      }
+    ],
+    "isHighlight": true
+  },
+  {
+    "id": "fost-amsterdam-2026-don",
+    "event": "FOST Amsterdam 2026",
+    "scope": "international",
+    "date": "2026-06",
+    "location": "Amsterdam",
+    "titles": ["Building the Front Door to Dutch Government APIs"],
+    "links": [
+      {
+        "label": "Slides",
+        "url": "https://dvh.github.io/slideshows/fost-amsterdam-don",
+        "kind": "slides"
+      }
+    ]
+  },
+  {
+    "id": "fost-amsterdam-2026-schemas",
+    "event": "FOST Amsterdam 2026",
+    "scope": "international",
+    "date": "2026-06",
+    "location": "Amsterdam",
+    "titles": ["A National Schema Register: Reusable Components for Government API Design"],
+    "links": [
+      {
+        "label": "Slides",
+        "url": "https://dvh.github.io/slideshows/fost-amsterdam-schemas",
+        "kind": "slides"
+      }
+    ],
+    "isHighlight": true
+  },
+  {
+    "id": "apidays-paris-2025",
+    "event": "apidays Paris 2025",
+    "scope": "international",
+    "date": "2025",
+    "location": "Paris",
+    "track": "OpenAPI Conference",
+    "titles": [
+      "How the Dutch Government uses an OpenAPI-first approach to leverage Developer Experience"
+    ],
+    "links": [
+      {
+        "label": "Slides",
+        "url": "https://dvh.github.io/slideshows/apidays-paris",
+        "kind": "slides"
+      }
+    ],
+    "isHighlight": true
+  },
+  {
+    "id": "appdevcon-2022",
+    "event": "AppDevcon 2022",
+    "scope": "international",
+    "date": "2022",
+    "location": "Amsterdam",
+    "titles": ["API dependency management, the neglected child of app development"],
+    "links": [
+      {
+        "label": "Session page",
+        "url": "https://appdevcon.nl/session/api-dependency-management-the-neglected-child-of-app-development/",
+        "kind": "session"
+      }
+    ]
+  },
+  {
+    "id": "apistrat-2018",
+    "event": "API Strategy & Practice 2018",
+    "scope": "international",
+    "date": "2018",
+    "location": "Nashville",
+    "titles": ["How the standardization of OASv3 refactored a government"],
+    "links": [
+      {
+        "label": "Session page",
+        "url": "https://apistrat18.sched.com/event/FTQV/how-the-standardization-of-oasv3-refactored-a-government-dimitri-van-hees-apiwise",
+        "kind": "session"
+      }
+    ],
+    "isHighlight": true
+  },
+  {
+    "id": "apidays-paris-2018",
+    "event": "apidays Paris 2018",
+    "scope": "international",
+    "date": "2018",
+    "location": "Paris",
+    "description": "The Dutch National API Strategy, for the European Commission."
+  },
+  {
+    "id": "apidays-nordic-apicon-uk",
+    "event": "apidays Nordic and Apicon UK",
+    "scope": "international",
+    "titles": [
+      "The role of APIs in Holland's biggest IT project ever",
+      "Linked Data: Real World Implementation Case Study"
+    ],
+    "todos": ["Years", "Which talk was given at which event"]
+  },
+  {
+    "id": "knowledge-platform-apis",
+    "event": "Knowledge Platform APIs",
+    "scope": "dutch",
+    "description": "Four talks, including the new API register and the schema register.",
+    "links": [
+      {
+        "label": "Slides: kpa-20251105",
+        "url": "https://dvh.github.io/slideshows/kpa-20251105",
+        "kind": "slides"
+      },
+      {
+        "label": "Slides: 20261105-schema-register",
+        "url": "https://dvh.github.io/slideshows/20261105-schema-register",
+        "kind": "slides"
+      }
+    ]
+  },
+  {
+    "id": "code-for-nl",
+    "event": "Code for NL",
+    "scope": "dutch",
+    "todos": ["Talk title, date and link"]
+  },
+  {
+    "id": "logius",
+    "event": "Logius",
+    "scope": "dutch",
+    "todos": ["Talk title, date and link"]
+  },
+  {
+    "id": "ministry-of-justice-and-security",
+    "event": "Ministry of Justice and Security",
+    "scope": "dutch",
+    "todos": ["Talk title, date and link"]
+  },
+  {
+    "id": "geonovum-digital-twins-openapi-workshop",
+    "event": "Geonovum Digital Twins community",
+    "scope": "dutch",
+    "description": "OpenAPI workshop.",
+    "links": [
+      {
+        "label": "Slides",
+        "url": "https://dvh.github.io/slideshows/bart",
+        "kind": "slides"
+      }
+    ]
+  }
+]

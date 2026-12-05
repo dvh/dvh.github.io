@@ -1,0 +1,173 @@
+{
+  "intro": {
+    "lead": "API-standaarden en AI-agents, en de tooling die beide in toom houdt.",
+    "body": [
+      "vanhees.tech is het bedrijf van Dimitri van Hees. Dimitri werkt al twintig jaar met API's, waarvan tien jaar aan overheids-API's: ontwerpen, standaardiseren en implementeren.",
+      "Van developer tot hoofd architectuur bleef Dimitri zelf bouwen: de standaarden ontwerpen, de tooling maken en die serverless draaien met infrastructure as code. Daarnaast heeft Dimitri eigen ventures: PostcodeAPI.nu, Beleidssignaal en AgentGrid, een platform voor multi-agent AI. Heb je een goed idee, maar kun je het zelf niet bouwen of in de markt zetten? Dimitri hoort het graag; wie weet is het een match om als partner in te stappen.",
+      "En dan is er Brouwtoren: een uit de klauwen gelopen hobby, inmiddels een brewpub met eigen brouwerij in Dimitri's geliefde Nijmegen."
+    ]
+  },
+  "focus": [
+    {
+      "id": "ai",
+      "title": "AI",
+      "summary": "Agents die standaarden toepassen, gecontroleerd door tools die niet gokken.",
+      "points": [
+        "Agentic coding: software bouwen met AI coding agents.",
+        "Multi-agentsystemen: AI-agents als services die onderling werk delegeren via A2A (Agent2Agent).",
+        "AI voor bedrijfsprocessen: uitzoeken waar agents tijd besparen en die stappen automatiseren.",
+        "Content geschikt maken voor agents, bijvoorbeeld met llms.txt."
+      ]
+    },
+    {
+      "id": "apis",
+      "title": "API's",
+      "summary": "Standaarden, en tooling die het volgen ervan zo makkelijk mogelijk maakt.",
+      "points": [
+        "Standaarden: OpenAPI, de REST API Design Rules en JSON Schema.",
+        "Architectuur: API-first en event-driven met webhooks, serverless met infrastructure as code en IAM.",
+        "Developer experience: API's die developers makkelijk vinden, begrijpen en gebruiken.",
+        "Registers en tooling: linters, validators en generators."
+      ]
+    }
+  ],
+  "machineFriendly": "Deze site doet wat hij predikt. Talks en artikelen staan als gestructureerde data en worden gepubliceerd als llms.txt, JSON-LD en een kleine statische JSON-API met een OpenAPI 3.2-beschrijving.",
+  "pages": {
+    "home": {
+      "sections": {
+        "focus": "Wat vanhees.tech doet",
+        "story": "De rode draad",
+        "talks": "Talks",
+        "blog": "Recente posts"
+      },
+      "more": {
+        "work": "Al het werk en alle referenties",
+        "career": "Loopbaan",
+        "ventures": "Ventures",
+        "talks": "Alle talks en slides op GitHub",
+        "blog": "Alle posts"
+      },
+      "portraitAlt": "Portret van Dimitri van Hees, lachend, in een donkerblauwe polo voor een grijze betonnen muur."
+    },
+    "work": {
+      "title": "Werk",
+      "description": "Waar Dimitri van Hees (vanhees.tech) aan werkt: API-standaarden, AI-agents en de tooling daartussen, met vaardigheden, referenties, ventures en loopbaan.",
+      "referencesHeading": "Referenties",
+      "readPost": "Lees de post",
+      "groups": {
+        "ai": "AI",
+        "standards": "API-standaarden",
+        "platforms": "Registers en platformen",
+        "advice": "Advies en workshops",
+        "ventures": "Ventures"
+      },
+      "intro": "API-standaarden, registers en AI-tooling voor de overheid en anderen, de ventures die Dimitri oprichtte, en de vaardigheden en loopbaan daarachter.",
+      "careerHeading": "Loopbaan",
+      "skillsHeading": "Vaardigheden",
+      "venturesHeading": "Ventures"
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Blogposts van Dimitri van Hees (vanhees.tech) over OpenAPI, API-registers, linting en AI-agents, in het Nederlands en Engels.",
+      "intro": "Blogposts van Dimitri over API's en AI. De meeste verschenen eerst elders, en elke kopie hier linkt naar het origineel. Alle posts staan hier in het Nederlands en het Engels. Eén versie is de originele tekst, de andere een AI-vertaling.",
+      "originalLabel": "Origineel in het Nederlands",
+      "translatedLabel": "Door AI vertaald uit het Engels",
+      "byline": "Door",
+      "and": "en",
+      "firstPublished": "Eerder verschenen op",
+      "readOriginal": "Lees het origineel",
+      "backToIndex": "Alle posts",
+      "postsHeading": "Posts",
+      "elsewhereHeading": "Elders",
+      "elsewhereNote": "Alleen bij de oorspronkelijke uitgever, in het Engels.",
+      "relatedWork": "Bijbehorend werk"
+    },
+    "notFound": {
+      "title": "Not found",
+      "description": "This page does not exist.",
+      "status": "404 Not Found",
+      "heading": "No resource at this path.",
+      "bodyBeforeHome": "Try the",
+      "homeLink": "home page",
+      "bodyBeforeLlms": ", or ask for",
+      "bodyAfterLlms": "if you are a machine."
+    },
+    "footer": {
+      "profiles": "Contact en profielen",
+      "machines": "Voor machines",
+      "colophon": "Gebouwd met Astro, zonder JavaScript in de browser.",
+      "styleguide": "Styleguide"
+    }
+  },
+  "ui": {
+    "skipLink": "Naar de inhoud",
+    "navLabel": "Hoofdmenu",
+    "homeLabel": "home",
+    "homeTitle": "Dimitri van Hees, API- en AI-architect",
+    "nav": {
+      "work": "Werk",
+      "blog": "Blog"
+    },
+    "languageLabel": "Taal",
+    "languageNames": {
+      "en": "English",
+      "nl": "Nederlands"
+    },
+    "email": "E-mail",
+    "emailTodo": "E-mailadres",
+    "inLanguage": {
+      "en": "In het Engels",
+      "nl": "In het Nederlands"
+    },
+    "upcoming": "Binnenkort",
+    "alsoAs": "Ook als",
+    "status": {
+      "active": "Actief",
+      "inDevelopment": "In ontwikkeling",
+      "discontinued": "Gestopt"
+    }
+  },
+  "story": [
+    "Door al het werk loopt één rode draad: standaarden die API's consistent maken, en tooling die het volgen ervan zo makkelijk mogelijk maakt.",
+    "Het begon met webontwikkeling bij Freshheads, waar Dimitri doorgroeide van developer tot hoofd architectuur. Bij het Kadaster ging het om landelijke standaarden, met OpenAPI op de pas-toe-of-leg-uitlijst en de REST API Design Rules. Daarna volgden de registers en tools waarmee die standaarden makkelijk toe te passen zijn.",
+    "Inmiddels hoort AI erbij. Agents die code en API's schrijven, hebben dezelfde standaarden en controles nodig. Met AI skills passen agents de standaarden toe, en deterministische tools zoals validators en linters controleren het resultaat.",
+    "AgentGrid, een van de ventures, brengt die twee samen: een platform van AI-agents dat een product wordt en gaat werken voor de andere ventures."
+  ],
+  "timeline": [
+    {
+      "period": "2023 tot nu",
+      "title": "Overheids-API's",
+      "text": "Werkt aan API-standaarden, registers en de bijbehorende tooling, plus AI skills en tools waarmee agents die standaarden toepassen. Richtte in 2026 Beleidssignaal en AgentGrid op, naast PostcodeAPI.nu."
+    },
+    {
+      "period": "2020 tot 2023",
+      "title": "apiwatch en saasmanager",
+      "text": "Twee SaaS-producten mede opgericht, volledig serverless met infrastructure as code. Beide zijn inmiddels gestopt."
+    },
+    {
+      "period": "2015 tot 2020",
+      "title": "Kadaster",
+      "text": "API-architect en projectarchitect van het developer- en API-portaal voor het DSO. Nam het initiatief om OpenAPI 3.x op de pas-toe-of-leg-uitlijst te krijgen en was nauw betrokken bij de werkgroep waaruit de landelijke REST API Design Rules voortkwamen."
+    },
+    {
+      "period": "2015 tot 2018",
+      "title": "Apiwise",
+      "text": "Medeoprichter en mede-eigenaar van een adviesbureau voor API-strategie, -ontwerp en -implementatie, met klanten als SURF en GÉANT."
+    },
+    {
+      "period": "2012",
+      "title": "Brouwtoren",
+      "text": "Samen met drie vrienden opgericht, met bier dat eerst in de huiskamer van Dimitri werd gebrouwen. Nu een brewpub met eigen brouwerij in Nijmegen."
+    },
+    {
+      "period": "2005 tot 2015",
+      "title": "Freshheads",
+      "text": "Begon als webdeveloper en groeide via senior developer en lead developer door tot hoofd architectuur, API-evangelist en dataspecialist. Stuurde ontwikkelteams aan."
+    },
+    {
+      "period": "Opleiding",
+      "title": "Tilburg University",
+      "text": "Informatiemanagement."
+    }
+  ]
+}

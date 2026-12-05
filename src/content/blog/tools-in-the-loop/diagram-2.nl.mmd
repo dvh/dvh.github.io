@@ -1,0 +1,8 @@
+graph TD
+    H([''Maak dit open source''])-->AS[/Agent Skill/]-->I[Agent verzamelt input]
+    U[/User input/]<-->|Feedback|I
+    I-->T[[Repo Docs Generator]]
+    T-->R[/README.md/]---C[/CONTRIBUTING.md, etc./]
+    T-->P[/publiccode.yml/]-->L[[Checker]]
+    PR[/Publiccode Ruleset/]-->L
+    L--Invalid?-->M[Agent fixt publiccode.yml]-->L

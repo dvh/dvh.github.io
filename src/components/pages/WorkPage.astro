@@ -1,0 +1,155 @@
+---
+import ReferenceItem from '../ReferenceItem.astro';
+import SkillList from '../SkillList.astro';
+import PageHeader from '../PageHeader.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Base from '../../layouts/Base.astro';
+import { copies, getLocalizedData, profile } from '../../lib/data';
+import { localizedPath, type Language } from '../../lib/i18n';
+import { REFERENCE_GROUPS } from '../../lib/schemas';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const copy = copies[language];
+const { references } = getLocalizedData(language);
+
+const text = copy.pages.work;
+const workPath = localizedPath('/work/', language);
+// Ventures are Dimitri's own companies, not work for others: their own section.
+const topicGroups = REFERENCE_GROUPS.filter((group) => group !== 'ventures');
+const ventures = references.filter((reference) => reference.group === 'ventures');
+---
+
+<Base lang={language} translatedPath="/work/" title={text.title} description={text.description}>
+  <PageHeader path={workPath} title={text.title} intro={text.intro}>
+    <div class="page-skills">
+      <SkillList skills={profile.skills} id="skills" label={text.skillsHeading} />
+    </div>
+  </PageHeader>
+  <div class="container page">
+    <section class="references" aria-labelledby="references">
+      <SectionHeading path={`${workPath}#references`} id="references">
+        {text.referencesHeading}
+      </SectionHeading>
+      {topicGroups.map((group) => {
+        const entries = references.filter((reference) => reference.group === group);
+        if (entries.length === 0) return null;
+        return (
+          <section class="group" aria-labelledby={`group-${group}`}>
+            <h3 id={`group-${group}`} class="group__title">
+              {text.groups[group]}
+            </h3>
+            <div class="grid">
+              {entries.map((reference) => (
+                <ReferenceItem reference={reference} headingLevel="h4" language={language} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </section>
+
+    <section class="ventures" aria-labelledby="ventures">
+      <SectionHeading path={`${workPath}#ventures`} id="ventures">
+        {text.venturesHeading}
+      </SectionHeading>
+      <div class="grid">
+        {ventures.map((reference) => (
+          <ReferenceItem reference={reference} headingLevel="h3" language={language} />
+        ))}
+      </div>
+    </section>
+
+    <section class="background" aria-labelledby="career">
+      <SectionHeading path={`${workPath}#career`} id="career">
+        {text.careerHeading}
+      </SectionHeading>
+      <ol class="timeline" role="list">
+        {copy.timeline.map((entry) => (
+          <li class="timeline__entry">
+            <p class="timeline__period">{entry.period}</p>
+            <div>
+              <h3 class="timeline__title">{entry.title}</h3>
+              <p class="timeline__text">{entry.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-skills {
+    margin-top: var(--space-5);
+  }
+
+  .references {
+    margin-top: var(--space-6);
+  }
+
+  .ventures,
+  .background {
+    margin-top: var(--space-8);
+  }
+
+  .timeline {
+    display: grid;
+    max-width: var(--measure);
+  }
+
+  /* Period left, what happened right; stacked on small screens. */
+  .timeline__entry {
+    display: grid;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 40rem) {
+    .timeline__entry {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+
+  .timeline__period {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .timeline__title {
+    font-size: var(--text-lg);
+    line-height: var(--leading-tight);
+  }
+
+  .timeline__text {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .group + .group {
+    margin-top: var(--space-6);
+  }
+
+  /* A group heading outranks the card titles under it. */
+  .group__title {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* Two columns, not three: groups of two or four fill whole rows. */
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

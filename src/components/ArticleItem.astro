@@ -1,0 +1,126 @@
+---
+import Chip from './Chip.astro';
+import Todo from './Todo.astro';
+import { copies } from '../lib/data';
+import { formatPartialDate } from '../lib/dates';
+import type { Article } from '../lib/schemas';
+
+interface Props {
+  article: Article;
+  headingLevel?: 'h2' | 'h3' | 'h4';
+  /** The copy of the article on this site, when there is one. */
+  localCopy?:
+    { href: string; title: string; language: 'en' | 'nl'; label?: string | undefined } | undefined;
+  /** Language of the page the item is on, for the date. */
+  language?: 'en' | 'nl';
+  /** False on short lists such as the home page, where the source is one click away. */
+  shouldShowPublisher?: boolean;
+}
+const {
+  article,
+  headingLevel = 'h3',
+  localCopy,
+  language = 'en',
+  shouldShowPublisher = true,
+} = Astro.props;
+const Heading = headingLevel;
+// Mark an article in another language than the page, unless the site has a copy in this one.
+const isOtherLanguage = article.language !== language && !localCopy;
+const hasMeta = shouldShowPublisher || isOtherLanguage || Boolean(localCopy?.label);
+---
+
+<div class="article-wrapper">
+  <article class="article">
+    <div class="article__when">
+      {article.date && (
+        <time datetime={article.date}>{formatPartialDate(article.date, language)}</time>
+      )}
+    </div>
+    <div class="article__body">
+      <Heading class="article__title">
+        {localCopy ? (
+          <a href={localCopy.href} hreflang={localCopy.language}>
+            {localCopy.title}
+          </a>
+        ) : (
+          <a href={article.url} hreflang={article.language} rel="noopener">
+            {article.title}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        )}
+      </Heading>
+      {hasMeta && (
+        <p class="article__meta">
+          {shouldShowPublisher && <span>{article.publisher}</span>}
+          {isOtherLanguage && <Chip>{copies[language].ui.inLanguage[article.language]}</Chip>}
+          {localCopy?.label && <Chip>{localCopy.label}</Chip>}
+        </p>
+      )}
+      {article.todos.length > 0 && (
+        <p class="article__todos">
+          {article.todos.map((todo) => (
+            <Todo what={todo} />
+          ))}
+        </p>
+      )}
+    </div>
+  </article>
+</div>
+
+<style>
+  .article {
+    display: grid;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Container query: the item sits both in full-width lists and in half-width columns. */
+  .article-wrapper {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 34rem) {
+    .article {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+
+  .article__when {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding-top: 0.15em;
+  }
+
+  .article__body {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .article__title {
+    font-size: var(--text-lg);
+    max-width: 48ch;
+  }
+
+  .article__title a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-primary);
+  }
+
+  .article__title a:hover {
+    color: var(--color-primary);
+  }
+
+  .article__meta,
+  .article__todos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

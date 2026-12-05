@@ -1,0 +1,576 @@
+---
+import ArticleItem from '../ArticleItem.astro';
+import ImageFrame from '../ImageFrame.astro';
+import ProfileBlock from '../ProfileBlock.astro';
+import Stage from '../Stage.astro';
+import ReferenceItem from '../ReferenceItem.astro';
+import SectionHeading from '../SectionHeading.astro';
+import TalkItem from '../TalkItem.astro';
+import Todo from '../Todo.astro';
+import Base from '../../layouts/Base.astro';
+import { blogPostPath } from '../../lib/blog';
+import { getBlogPosts } from '../../lib/blog-content';
+import { articles, copies, getLocalizedData } from '../../lib/data';
+import { localizedPath, type Language } from '../../lib/i18n';
+import { isUpcoming, todayInAmsterdam } from '../../lib/dates';
+import { buildTalkEvents } from '../../lib/jsonld';
+import { absoluteUrl, href } from '../../lib/paths';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const copy = copies[language];
+const { profile, references, talks } = getLocalizedData(language);
+
+const today = todayInAmsterdam();
+// The references shown under each focus area, as proof of it (set in references.json).
+const referencesByArea = new Map(
+  copy.focus.map((area) => [
+    area.id,
+    references.filter((reference) => reference.focusArea === area.id),
+  ]),
+);
+const upcomingTalks = talks.filter((talk) => isUpcoming(talk.date, today));
+// Upcoming talks first, then the hand-picked highlights; the full list lives in
+// the slides repository and in /api/talks.json.
+const highlightedTalks = [
+  ...upcomingTalks,
+  ...talks.filter((talk) => talk.isHighlight && !isUpcoming(talk.date, today)),
+];
+const slidesRepositoryUrl = profile.links.find((link) => link.label === 'Slides')?.url;
+const recentArticles = articles.slice(0, 4);
+const blogPostsById = new Map((await getBlogPosts()).map((post) => [post.slug, post]));
+const profileLinks = profile.links.filter((link) => link.isProfile);
+// Section eyebrows name real URLs on this site: a page, or an anchor on this page.
+const homePath = localizedPath('/', language);
+// Split for the display setting: first name on one line, "van Hees" kept together.
+const [firstName, ...lastNameParts] = profile.name.split(' ');
+---
+
+<Base
+  lang={language}
+  translatedPath="/"
+  description={`${copy.intro.lead} ${copy.intro.body[0]}`}
+  structuredData={buildTalkEvents(highlightedTalks, absoluteUrl('/'))}
+>
+  <Stage>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <div class="hero__name-wrap">
+          <h1 id="hero-title" class="hero__name">
+            <span class="hero__name-line" style="--name-line: 0">
+              <span class="hero__name-text">{firstName}</span>
+            </span>{' '}
+            <span class="hero__name-line" style="--name-line: 1">
+              <span class="hero__name-text">{lastNameParts.join(' ')}</span>
+            </span>
+          </h1>
+        </div>
+        <p class="hero__roles mono">
+          {profile.roles.map((role, index) => (
+            <>
+              {index > 0 && ' / '}
+              <span class="hero__role">{role}</span>
+            </>
+          ))}
+        </p>
+        <p class="hero__lead">{copy.intro.lead}</p>
+        <div class="prose hero__body">
+          {copy.intro.body.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+        <ul class="hero__links" role="list">
+          {profileLinks.map((link) => (
+            <li>
+              {link.url ? (
+                <a href={link.url} rel="me noopener">
+                  {link.label}
+                </a>
+              ) : (
+                <Todo what={`${link.label} URL`} />
+              )}
+            </li>
+          ))}
+          <li>
+            {profile.email ? (
+              <a href={`mailto:${profile.email}`}>{copy.ui.email}</a>
+            ) : (
+              <Todo what={copy.ui.emailTodo} />
+            )}
+          </li>
+        </ul>
+      </div>
+      <div class="hero__aside">
+        <div class="hero__portrait">
+          <ImageFrame
+            ratio="1:1"
+            filename="portrait.jpg"
+            src="/photos/portrait.jpg"
+            alt={copy.pages.home.portraitAlt}
+            width={460}
+            height={460}
+            loading="eager"
+          />
+        </div>
+        <div class="hero__profile">
+          <ProfileBlock language={language} />
+        </div>
+      </div>
+    </section>
+  </Stage>
+
+  <section class="section container" aria-labelledby="focus">
+    <SectionHeading path={`${homePath}#focus`} id="focus">
+      {copy.pages.home.sections.focus}
+    </SectionHeading>
+    <div class="focus">
+      {copy.focus.map((area) => (
+        <div class="focus__column">
+          <article class="focus__area" aria-labelledby={`focus-${area.id}`}>
+            <h3 id={`focus-${area.id}`} class="focus__title">
+              {area.title}
+            </h3>
+            <p class="focus__summary">{area.summary}</p>
+            <ul class="focus__points" role="list">
+              {area.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </article>
+          {(referencesByArea.get(area.id) ?? []).map((reference) => (
+            <ReferenceItem reference={reference} headingLevel="h4" language={language} />
+          ))}
+        </div>
+      ))}
+    </div>
+    <p class="focus__note measure">
+      {copy.machineFriendly}{' '}
+      <span class="mono">
+        <a href={href('/llms.txt')}>llms.txt</a>
+        {', '}
+        <a href={href('/api/openapi.json')}>openapi.json</a>
+      </span>
+    </p>
+    <p class="section__more">
+      <a href={href(localizedPath('/work/', language))}>{copy.pages.home.more.work}</a>
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="story">
+    <SectionHeading path={`${homePath}#story`} id="story">
+      {copy.pages.home.sections.story}
+    </SectionHeading>
+    <div class="prose story">
+      {copy.story.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+    <p class="section__more section__more--row">
+      <a href={href(`${localizedPath('/work/', language)}#career`)}>
+        {copy.pages.home.more.career}
+      </a>
+      <a href={href(`${localizedPath('/work/', language)}#ventures`)}>
+        {copy.pages.home.more.ventures}
+      </a>
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="talks">
+    <SectionHeading path={`${homePath}#talks`} id="talks">
+      {copy.pages.home.sections.talks}
+    </SectionHeading>
+    {highlightedTalks.map((talk) => (
+      <TalkItem talk={talk} today={today} language={language} showsDescription={false} />
+    ))}
+    {slidesRepositoryUrl && (
+      <p class="section__more">
+        <a href={slidesRepositoryUrl} rel="noopener">
+          {copy.pages.home.more.talks}
+        </a>
+      </p>
+    )}
+  </section>
+
+  <section class="section container section--last" aria-labelledby="blog">
+    <SectionHeading path={localizedPath('/blog/', language)} id="blog">
+      {copy.pages.home.sections.blog}
+    </SectionHeading>
+    {recentArticles.map((article) => {
+      const post = blogPostsById.get(article.id);
+      const version = post?.versions[language];
+      return (
+        <ArticleItem
+          language={language}
+          article={article}
+          shouldShowPublisher={false}
+          localCopy={
+            version && {
+              href: href(blogPostPath(article.id, language)),
+              title: version.title,
+              language,
+              label: version.isOriginal ? undefined : copy.pages.blog.translatedLabel,
+            }
+          }
+        />
+      );
+    })}
+    <p class="section__more">
+      <a href={href(localizedPath('/blog/', language))}>{copy.pages.home.more.blog}</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  /* The name is drawn line by line, like typed output: a scan line runs along
+     "Dimitri", then along "van Hees". Wipe and line share duration and easing, so
+     they stay in step, and animate only clip-path and transform, which the
+     browser can run off the main thread. */
+  .hero__name {
+    font-size: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    line-height: 0.92;
+  }
+
+  /* As wide as its text, so the scan line stops at the last letter. The end
+     padding makes up for the negative tracking, which pulls the box in under the
+     last glyph. */
+  .hero__name-line {
+    --name-line-start: calc(var(--duration-name-line) * var(--name-line));
+
+    position: relative;
+    display: block;
+    width: fit-content;
+    padding-inline-end: calc(-1 * var(--tracking-display));
+    white-space: nowrap;
+  }
+
+  .hero__name-text {
+    display: inline-block;
+    animation: hero-wipe var(--duration-name-line) var(--ease-out) both;
+    animation-delay: var(--name-line-start);
+  }
+
+  /* A box as wide as the line, with the scan line on its right edge, slid in
+     from the left. On the line, because the clip-path of the text would clip it. */
+  .hero__name-line::after {
+    content: '';
+    position: absolute;
+    inset: -4% 0;
+    background: linear-gradient(
+      to left,
+      var(--color-primary) 3px,
+      var(--glow-primary) 3px,
+      transparent 2rem
+    );
+    opacity: 0;
+    pointer-events: none;
+    animation:
+      hero-scan var(--duration-name-line) var(--ease-out) both,
+      hero-scan-fade var(--duration-name-line) linear;
+    animation-delay: var(--name-line-start);
+  }
+
+  /* The end of the wipe clips nothing: the right inset is negative, so the
+     overhang of the last glyph stays whole. */
+  @keyframes hero-wipe {
+    from {
+      clip-path: inset(-10% 100% -10% 0);
+    }
+    to {
+      clip-path: inset(-10% -0.25em -10% 0);
+    }
+  }
+
+  @keyframes hero-scan {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Shown while it runs; the first line's scan hands over to the second. */
+  @keyframes hero-scan-fade {
+    from,
+    95% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__name-text {
+      animation: none;
+    }
+
+    .hero__name-line::after {
+      display: none;
+    }
+  }
+
+  .hero {
+    display: grid;
+    /* minmax(0, ...) so the YAML <pre> scrolls instead of widening the page.
+       Small screens: the portrait top right, level with the name;
+       the name sizes to the room left beside it (see the end of this sheet). */
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name portrait'
+      'roles roles'
+      'lead lead'
+      'body body'
+      'links links'
+      'profile profile';
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+  }
+
+  @media (min-width: 60rem) {
+    /* Wide screens: the portrait at the top of the right column, level with the
+       name and roles; the profile below it, next to the introduction. The
+       last row takes any extra height, so the text keeps its rhythm. */
+    .hero {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-rows: auto auto auto auto 1fr;
+      grid-template-areas:
+        'name portrait'
+        'roles portrait'
+        'lead portrait'
+        'body profile'
+        'links profile';
+      gap: var(--space-4) var(--space-7);
+      padding-block: var(--space-7);
+    }
+  }
+
+  /* The text and aside wrappers dissolve into the hero grid, so the portrait can
+     sit top right next to the name while the source order (and reading order)
+     stays text first. */
+  .hero__text,
+  .hero__aside {
+    display: contents;
+  }
+
+  .hero__text > * {
+    justify-self: start;
+  }
+
+  .hero__name-wrap {
+    grid-area: name;
+  }
+
+  /* A line may break between roles, never inside one. */
+  .hero__role {
+    white-space: nowrap;
+  }
+
+  .hero__roles {
+    grid-area: roles;
+    align-self: start;
+  }
+
+  .hero__lead {
+    grid-area: lead;
+  }
+
+  .hero__body {
+    grid-area: body;
+  }
+
+  .hero__links {
+    grid-area: links;
+    align-self: start;
+  }
+
+  .hero__portrait {
+    grid-area: portrait;
+    align-self: start;
+  }
+
+  .hero__profile {
+    grid-area: profile;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .hero__roles {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+  }
+
+  .hero__lead {
+    font-size: var(--text-xl);
+    line-height: 1.35;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  .hero__body {
+    color: var(--color-text-muted);
+  }
+
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .hero__links a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  .section {
+    padding-block: var(--space-7);
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* The footer brings its own top margin, so the last section needs no bottom
+     padding on top of it. */
+  .section--last {
+    padding-bottom: 0;
+  }
+
+  /* Each focus area with its proof: the card, then its references. */
+  .focus__column {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .story {
+    font-size: var(--text-lg);
+  }
+
+  .section__more {
+    margin-top: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  /* Standalone links: at least 24px tall (WCAG 2.5.8). */
+  .section__more a,
+  .focus__note a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  .section__more--row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .section__more a::after {
+    content: ' →';
+  }
+
+  .focus {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 48rem) {
+    .focus {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* Card and references share rows across both columns, so they line up. */
+    .focus__column {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+    .focus__area {
+      padding: var(--space-5);
+    }
+  }
+
+  .focus__area {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-top: 0;
+    border-radius: var(--radius-md);
+  }
+
+  /* The same red-to-green rule as the response panel in the hero. */
+  .focus__area::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--rule-width);
+    background: var(--gradient-signature);
+  }
+
+  .focus__title {
+    font-size: var(--text-2xl);
+  }
+
+  .focus__summary {
+    font-size: var(--text-lg);
+  }
+
+  .focus__points {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .focus__points li {
+    padding-left: var(--space-4);
+    position: relative;
+  }
+
+  .focus__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: var(--space-3);
+    height: var(--rule-width);
+    background: var(--color-primary);
+  }
+
+  .focus__note {
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .hero__portrait {
+    width: var(--portrait-size-compact);
+  }
+
+  /* As wide as the profile panel under it. */
+  @media (min-width: 60rem) {
+    .hero__portrait {
+      justify-self: stretch;
+      width: 100%;
+    }
+  }
+
+  /* Last in the sheet, and with a child selector, so it beats the
+     '.hero__text > *' and '.hero__name-wrap' rules above.
+     Below 60rem the name shares its rows with the portrait, so it sizes to its
+     own column: "van Hees" is just under 5em in the widest font measured, and
+     20cqi keeps it in. A size container has no content width, so it must
+     stretch to fill its column. */
+  @media (max-width: 59.99rem) {
+    .hero__text > .hero__name-wrap {
+      container-type: inline-size;
+      justify-self: stretch;
+      width: auto;
+    }
+
+    .hero__name {
+      font-size: min(var(--text-display), 20cqi);
+    }
+  }
+</style>

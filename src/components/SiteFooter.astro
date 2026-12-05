@@ -1,0 +1,109 @@
+---
+import Todo from './Todo.astro';
+import { copies, profile } from '../lib/data';
+import type { Language } from '../lib/i18n';
+import { href } from '../lib/paths';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const copy = copies[language];
+const year = new Date().getFullYear();
+// Ways to reach Dimitri; projects such as OpenLint and the slides have their own place.
+const profileLinks = profile.links.filter((link) => link.isProfile);
+const MACHINE_LINKS = [
+  { label: 'llms.txt', path: '/llms.txt' },
+  { label: 'llms-full.txt', path: '/llms-full.txt' },
+  { label: 'openapi.json', path: '/api/openapi.json' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <section aria-labelledby="footer-elsewhere">
+      <h2 id="footer-elsewhere" class="label">
+        {copy.pages.footer.profiles}
+      </h2>
+      <ul role="list" class="site-footer__list">
+        {profileLinks.map((link) => (
+          <li>
+            {link.url ? (
+              <a href={link.url} rel={link.isProfile ? 'me noopener' : 'noopener'}>
+                {link.label}
+              </a>
+            ) : (
+              <Todo what={`${link.label} URL`} />
+            )}
+          </li>
+        ))}
+        <li>
+          {profile.email ? (
+            <a href={`mailto:${profile.email}`}>{copy.ui.email}</a>
+          ) : (
+            <Todo what={copy.ui.emailTodo} />
+          )}
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-machines">
+      <h2 id="footer-machines" class="label">
+        {copy.pages.footer.machines}
+      </h2>
+      <ul role="list" class="site-footer__list site-footer__list--mono">
+        {MACHINE_LINKS.map((link) => (
+          <li>
+            <a href={href(link.path)}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <p class="site-footer__colophon">
+      {`© ${year} ${profile.company.name}, ${profile.name}. ${copy.pages.footer.colophon}`}{' '}
+      <a href={href('/styleguide/')}>{copy.pages.footer.styleguide}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .site-footer__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .site-footer__list a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  .site-footer__list--mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__colophon {
+    grid-column: 1 / -1;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

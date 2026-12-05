@@ -1,0 +1,58 @@
+{
+  "name": "Dimitri van Hees",
+  "location": {
+    "city": "Nijmegen",
+    "country": "the Netherlands",
+    "countryCode": "NL"
+  },
+  "roles": ["API & AI architect", "Developer advocate", "Founder"],
+  "skills": [
+    "AWS",
+    "Serverless",
+    "DynamoDB",
+    "Node.js",
+    "Kubernetes",
+    "Infrastructure as code",
+    "Event-driven architecture",
+    "API design",
+    "Security",
+    "OpenAPI",
+    "JSON Schema",
+    "REST API Design Rules",
+    "OAuth 2.0",
+    "Claude Code",
+    "A2A",
+    "llms.txt"
+  ],
+  "experience": {
+    "apisYears": 20,
+    "governmentApisYears": 10
+  },
+  "company": {
+    "name": "vanhees.tech",
+    "url": "https://vanhees.tech",
+    "employees": 1
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/dvh",
+      "isProfile": true
+    },
+    {
+      "label": "LinkedIn",
+      "isProfile": true,
+      "url": "https://www.linkedin.com/in/dimitrivanhees"
+    },
+    {
+      "label": "Slides",
+      "url": "https://github.com/dvh/slideshows"
+    },
+    {
+      "label": "OpenLint",
+      "url": "https://openlint.org"
+    }
+  ],
+  "todos": [],
+  "email": "dimitri@vanhees.tech"
+}

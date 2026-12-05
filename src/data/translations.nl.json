@@ -1,0 +1,123 @@
+{
+  "profile": {
+    "location": {
+      "country": "Nederland"
+    }
+  },
+  "talks": {
+    "fost-paris-2026": {
+      "location": "Parijs",
+      "description": "Hoe de API-registers en tools van de Nederlandse overheid samen zorgen voor API's die aan de standaarden voldoen, plus de lancering van OpenLint."
+    },
+    "fost-munich-2026": {
+      "location": "München"
+    },
+    "apidays-paris-2025": {
+      "location": "Parijs"
+    },
+    "apidays-paris-2018": {
+      "location": "Parijs",
+      "description": "De Nederlandse nationale API-strategie, voor de Europese Commissie."
+    },
+    "knowledge-platform-apis": {
+      "description": "Vier talks, onder meer over het nieuwe API-register en het schemaregister."
+    },
+    "geonovum-digital-twins-openapi-workshop": {
+      "description": "OpenAPI-workshop."
+    }
+  },
+  "references": {
+    "ai-skills": {
+      "title": "AI skills voor overheidsstandaarden",
+      "context": "Nederlandse overheid",
+      "summary": "Een register van skills waarmee AI-agents Nederlandse overheidsstandaarden toepassen en hun output valideren met bestaande tooling."
+    },
+    "tools-in-the-loop": {
+      "context": "Nederlandse overheid",
+      "summary": "Validators, linters en generators, waaronder rulesets voor de REST API Design Rules, OAS en DCAT, OpenAPI-generators en codetemplates voor openapi-generator. Deterministische tooling waarmee developers en AI-agents API's maken die vanaf het begin aan de standaarden voldoen."
+    },
+    "openlint": {
+      "context": "Open Source Europe",
+      "summary": "Nauw betrokken bij OpenLint, de opvolger van de API-linter Spectral. De community bestuurt het project, Open Source Europe huisvest het en onder meer de Italiaanse en Duitse overheid bouwen mee. Schreef de specificatie."
+    },
+    "openapi-comply-or-explain": {
+      "title": "OpenAPI op de pas-toe-of-leg-uitlijst",
+      "summary": "Nam het initiatief om OpenAPI Specification 3.x op de Nederlandse pas-toe-of-leg-uitlijst te krijgen, en zette dat door. Elke nieuwe REST API van de overheid moet nu een OpenAPI-beschrijving hebben."
+    },
+    "rest-api-design-rules": {
+      "summary": "Nauw betrokken bij de werkgroep Nationale API Strategie (in de context van de DSO, met onder meer VNG). Daaruit kwamen de huidige landelijke REST API Design Rules voort, beheerd door Logius. Dimitri draagt bij aan de doorontwikkeling ervan."
+    },
+    "schema-design-rules": {
+      "context": "Kennisplatform API's",
+      "summary": "Trekker van de werkgroep Schema Design Rules van het Kennisplatform API's (sinds oktober 2026)."
+    },
+    "api-register": {
+      "title": "Landelijk API-register",
+      "context": "Nederlandse overheid",
+      "summary": "Alleen REST, en OpenAPI-first. Elke API wordt getoetst aan de REST API Design Rules. De metadata staat als linked data online (DCAT-AP-NL 3.0, JSON-LD). Onder meer de gemeente Amsterdam deed mee als pilot."
+    },
+    "schema-register": {
+      "title": "Landelijk schemaregister",
+      "context": "Nederlandse overheid",
+      "summary": "Een register van herbruikbare JSON Schema's en OpenAPI-componenten (OAS 3.1)."
+    },
+    "open-source-register": {
+      "title": "Open-sourceregister",
+      "context": "Nederlandse overheid",
+      "summary": "Een register van open-sourcesoftware van de overheid, gebaseerd op publiccode.yml."
+    },
+    "developer-platform": {
+      "title": "Een API-first developerplatform",
+      "context": "Nederlandse overheid",
+      "summary": "Bouwde een developerplatform API-first opnieuw op, met een modulaire architectuur waarvan andere overheidsorganisaties onderdelen kunnen hergebruiken of federeren. Inclusief een proof of concept voor de API-securityarchitectuur (een Apache APISIX-gateway met Open Policy Agent en Keycloak, voor zowel read-only toegang met API-keys als OAuth 2.0) en infrastructure as code op Kubernetes."
+    },
+    "dso-portal": {
+      "title": "Developer- en API-portaal voor de DSO",
+      "summary": "Projectarchitect van het Developer- en API-portaal voor het Digitaal Stelsel Omgevingswet (DSO), het grootste IT-programma van de Nederlandse overheid. Mede-auteur van de DSO API-strategie."
+    },
+    "kadaster-apis": {
+      "title": "API's voor geodata en basisregistraties",
+      "summary": "API-architect voor het geodataplatform van het Kadaster en de landelijke basisregistraties: developervriendelijke REST API's en functies voor het developerportaal."
+    },
+    "workshops": {
+      "title": "Workshops over de REST API Design Rules en OpenAPI",
+      "summary": "Advies en workshops voor KVK, Justid, PDOK, RVO en DSO."
+    },
+    "open-education-api": {
+      "context": "SURF, met Apiwise",
+      "summary": "API-ontwerp van de Open Education API."
+    },
+    "opencloudmesh": {
+      "context": "GÉANT, met Apiwise",
+      "summary": "Standaardisatie van de OpenCloudMesh API, waarmee universiteiten wereldwijd leveranciersonafhankelijk bestanden delen."
+    },
+    "apiwatch": {
+      "context": "Medeoprichter",
+      "summary": "Brengt het API-landschap en de afhankelijkheden van een organisatie in kaart, en monitort en waarschuwt bij onderhoud en storingen bij API-aanbieders (API dependency management). Volledig serverless, met infrastructure as code."
+    },
+    "saasmanager": {
+      "context": "Medeoprichter",
+      "summary": "Beheert SaaS-abonnementen, met checklists voor on- en offboarding, enquêtes over licentiegebruik en inzicht in kosten. Volledig serverless, met infrastructure as code."
+    },
+    "postcodeapi": {
+      "context": "Oprichter",
+      "summary": "Een adres- en postcode-API voor developers. Serverless, met infrastructure as code."
+    },
+    "linked-open-data-for-developers": {
+      "context": "Projectleider",
+      "summary": "Concludeerde dat een RESTful JSON(-LD) API de ontbrekende \"zesde ster\" is in het 5-sterrenmodel voor open data van Tim Berners-Lee."
+    },
+    "agentgrid": {
+      "context": "Oprichter",
+      "summary": "Een multi-tenant platform waarop AI-agents draaien als serverless A2A-microservices (Agent2Agent). Elke agent is een los deploybare service die werk kan delegeren aan andere agents. Het platform wordt een product en gaat werken voor de andere ventures, met Brouwtoren als eerste tenant."
+    },
+    "beleidssignaal": {
+      "context": "Oprichter",
+      "summary": "Scant raadsstukken van Nederlandse gemeenten op relevantie per klant en levert de signalen per e-mail, op een dashboard of via een webhook."
+    },
+    "brouwtoren": {
+      "context": "Medeoprichter",
+      "summary": "Brewpub met eigen brouwerij in Nijmegen. In 2012 begonnen door vier vrienden, die eerst brouwden in de huiskamer van Dimitri."
+    }
+  }
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "new-schema-register",
+    "title": "The new Schema register: reusable JSON Schemas for APIs, tools and AI",
+    "url": "https://developer.overheid.nl/blog/2026/11/26/het-nieuwe-schema-register",
+    "language": "nl",
+    "publisher": "developer.overheid.nl",
+    "date": "2026-11-26"
+  },
+  {
+    "id": "openlint-replaces-spectral",
+    "title": "The time has come: OpenLint replaces Spectral",
+    "url": "https://developer.overheid.nl/blog/2026/11/04/openlint-vervangt-spectral",
+    "language": "nl",
+    "publisher": "developer.overheid.nl",
+    "date": "2026-11-04",
+    "coAuthors": ["Joost Farla"]
+  },
+  {
+    "id": "spectral-under-fire",
+    "title": "Spectral under fire: where we stand",
+    "url": "https://developer.overheid.nl/blog/2026/07/31/spectral-onder-vuur",
+    "language": "nl",
+    "publisher": "developer.overheid.nl",
+    "date": "2026-07-31",
+    "coAuthors": ["Joost Farla"]
+  },
+  {
+    "id": "tools-in-the-loop",
+    "title": "Tools in the loop: \"human in the loop\" gets help",
+    "url": "https://developer.overheid.nl/blog/2026/07/2/tools-in-the-loop",
+    "language": "nl",
+    "publisher": "developer.overheid.nl",
+    "date": "2026-07-02"
+  },
+  {
+    "id": "download-standards-into-your-ai-assistant",
+    "title": "What if you could download standards into your AI assistant?",
+    "url": "https://developer.overheid.nl/blog/2026/03/25/skills",
+    "language": "nl",
+    "publisher": "developer.overheid.nl",
+    "date": "2026-03-25",
+    "coAuthors": ["Anne Schuth"]
+  },
+  {
+    "id": "openapi-31-in-sight",
+    "title": "OpenAPI 3.1 finally in sight: the benefits at a glance",
+    "url": "https://developer.overheid.nl/blog/2025/07/10/openapi-31-in-zicht",
+    "language": "nl",
+    "publisher": "developer.overheid.nl",
+    "date": "2025-07-10"
+  },
+  {
+    "id": "new-api-register",
+    "title": "The new API register: REST-only and OpenAPI-first for maximum Developer Experience",
+    "url": "https://developer.overheid.nl/blog/2025/06/18/het-nieuwe-api-register",
+    "language": "nl",
+    "publisher": "developer.overheid.nl",
+    "date": "2025-06-18"
+  },
+  {
+    "id": "understanding-your-api-landscape",
+    "title": "Understanding and Managing Your API Landscape: A Guide for Developers and Architects",
+    "url": "https://medium.com/@dvh/understanding-and-managing-your-api-landscape-a-guide-for-developers-and-architects-d474fc0a0691",
+    "language": "en",
+    "publisher": "Medium",
+    "date": "2023-06-20"
+  },
+  {
+    "id": "api-lifecycle-end-of-life",
+    "title": "Dealing with the API Lifecycle’s End-of-Life Phase: Best Practices for API Consumers",
+    "url": "https://medium.com/@dvh/dealing-with-the-api-lifecycles-end-of-life-phase-best-practices-for-api-consumers-3479aaf4eff9",
+    "language": "en",
+    "publisher": "Medium",
+    "date": "2023-06-08"
+  },
+  {
+    "id": "why-we-built-apiwatch",
+    "title": "Why we've built Apiwatch",
+    "url": "https://www.linkedin.com/pulse/why-weve-build-apiwatch-dimitri-van-hees",
+    "language": "en",
+    "publisher": "LinkedIn",
+    "date": "2021-04-14"
+  },
+  {
+    "id": "why-dutch-government-standardised-openapi-3",
+    "title": "Why The Dutch government standardised OpenAPI Specification 3.x",
+    "url": "https://www.linkedin.com/pulse/why-dutch-government-standardised-openapi-3x-dimitri-van-hees",
+    "language": "en",
+    "publisher": "LinkedIn",
+    "date": "2018-07-10"
+  },
+  {
+    "id": "openapi-3-released",
+    "title": "Stable successor to Open API Specification 2.0 (formerly Swagger) finally ready",
+    "url": "https://nl.linkedin.com/pulse/stabiele-opvolger-open-api-specification-20-voorheen-swagger-dimitri",
+    "language": "nl",
+    "publisher": "LinkedIn",
+    "date": "2017-07-27"
+  },
+  {
+    "id": "developer-experience-environmental-act",
+    "title": "Why 'Developer Experience' is crucial for the Omgevingswet",
+    "url": "https://nl.linkedin.com/pulse/waarom-developer-experience-cruciaal-voor-de-dimitri-van-hees",
+    "language": "nl",
+    "publisher": "LinkedIn",
+    "date": "2016-03-30"
+  },
+  {
+    "id": "apis-missing-link-linked-open-data",
+    "title": "Why APIs are the missing ‘link’ in Linked Open Data",
+    "url": "https://www.linkedin.com/pulse/why-apis-missing-link-linked-open-data-dimitri-van-hees",
+    "language": "en",
+    "publisher": "LinkedIn",
+    "date": "2015-09-08"
+  },
+  {
+    "id": "postcode-api-2",
+    "title": "Postcode API 2.0",
+    "url": "https://nl.linkedin.com/pulse/postcode-api-20-dimitri-van-hees",
+    "language": "nl",
+    "publisher": "LinkedIn",
+    "date": "2015-07-14"
+  },
+  {
+    "id": "brewery-apis-linked-data",
+    "title": "What a brewery, APIs and Linked Data have to do with each other",
+    "url": "https://nl.linkedin.com/pulse/20141015191041-21378728-wat-een-brouwerij-api-s-en-linked-data-met-elkaar-te-maken-hebben",
+    "language": "nl",
+    "publisher": "LinkedIn",
+    "date": "2014-10-15"
+  },
+  {
+    "id": "platform-linked-data-nl",
+    "title": "Platform Linked Data Nederland: to be continued...",
+    "url": "https://nl.linkedin.com/pulse/20140626111558-21378728-platform-linked-data-nederland-to-be-continued",
+    "language": "nl",
+    "publisher": "LinkedIn",
+    "date": "2014-06-26"
+  }
+]

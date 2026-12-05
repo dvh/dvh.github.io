@@ -1,0 +1,99 @@
+---
+import { href } from '../lib/paths';
+/**
+ * Image in a frame with a fixed aspect ratio, so the layout does not shift when
+ * the real photo arrives. Without `src` it renders a neutral placeholder that
+ * names the file it is waiting for (see PHOTOS.md). The placeholder is hidden
+ * from assistive technology: there is no image to describe yet.
+ */
+interface Props {
+  ratio: '16:9' | '4:3' | '1:1';
+  filename: string;
+  /** Alt text for the real photo. Required once `src` is set. */
+  alt?: string;
+  /** Site path of the photo, e.g. "/photos/portrait.jpg" (a file in public/photos/). */
+  src?: string;
+  width?: number;
+  height?: number;
+  loading?: 'eager' | 'lazy';
+}
+const { ratio, filename, alt = '', src, width, height, loading = 'lazy' } = Astro.props;
+const aspectRatio = ratio.replace(':', ' / ');
+---
+
+<div class="frame" style={`--frame-ratio: ${aspectRatio}`}>
+  {src ? (
+    <img
+      src={href(src)}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
+    />
+  ) : (
+    <div class="frame__placeholder" aria-hidden="true">
+      <span class="frame__label">
+        <span>photo to come</span>
+        <span>{filename}</span>
+        <span>{ratio}</span>
+      </span>
+    </div>
+  )}
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    aspect-ratio: var(--frame-ratio);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  /* Crop marks in the corners, echoing the [ ] of the logo. */
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--rule-width) solid var(--color-primary);
+    border-radius: inherit;
+    pointer-events: none;
+    --corner: 1.25rem;
+    mask: conic-gradient(at var(--corner) var(--corner), transparent 75%, var(--color-text) 0) 0 0 /
+      calc(100% - var(--corner)) calc(100% - var(--corner));
+  }
+
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .frame__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: end start;
+    padding: var(--space-3);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--placeholder-stripe) 0 1px,
+      transparent 1px 12px
+    );
+  }
+
+  .frame__label {
+    display: grid;
+    gap: 0.1em;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .frame__label > :first-child {
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+</style>

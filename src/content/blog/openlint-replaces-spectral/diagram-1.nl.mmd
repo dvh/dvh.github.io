@@ -1,0 +1,15 @@
+flowchart LR
+  logius["Logius<br/>ruleset per ADR-versie"]
+  rulesets["@developer-overheid-nl/adr-rulesets"]
+  openlint["OpenLint"]
+  engine["standards-checker"]
+  checker["DON Checker"]
+  cli["CLI en pipeline<br/>(npx)"]
+  browser["Browser"]
+
+  logius --> rulesets
+  openlint --> engine
+  engine --> checker
+  rulesets --> checker
+  checker --> cli
+  checker --> browser

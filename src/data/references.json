@@ -1,0 +1,204 @@
+[
+  {
+    "id": "ai-skills",
+    "group": "ai",
+    "title": "AI skills for government standards",
+    "context": "Dutch government",
+    "summary": "A register of skills that let AI agents apply Dutch government standards and validate their output with existing tooling.",
+    "blogPostId": "download-standards-into-your-ai-assistant",
+    "focusArea": "ai"
+  },
+  {
+    "id": "tools-in-the-loop",
+    "group": "ai",
+    "title": "Tools in the loop",
+    "context": "Dutch government",
+    "summary": "Validators, linters and generators: rulesets for the REST API Design Rules, OAS and DCAT, OpenAPI generators, and code templates for openapi-generator. Deterministic tooling that lets developers and AI agents produce compliant APIs from the start.",
+    "blogPostId": "tools-in-the-loop",
+    "focusArea": "ai"
+  },
+  {
+    "id": "openlint",
+    "group": "standards",
+    "title": "OpenLint",
+    "context": "Open Source Europe",
+    "summary": "Closely involved in OpenLint, the community-governed successor to the Spectral API linter, hosted by Open Source Europe and built together with the Italian and German governments, among others. Wrote its specification.",
+    "links": [
+      {
+        "label": "openlint.org",
+        "url": "https://openlint.org",
+        "kind": "website"
+      }
+    ],
+    "blogPostId": "openlint-replaces-spectral",
+    "focusArea": "apis"
+  },
+  {
+    "id": "openapi-comply-or-explain",
+    "group": "standards",
+    "title": "OpenAPI on the \"comply or explain\" list",
+    "context": "Kadaster",
+    "summary": "Initiated and successfully championed the adoption of OpenAPI Specification 3.x on the Dutch \"comply or explain\" list. Every new government REST API must now come with an OpenAPI description.",
+    "blogPostId": "why-dutch-government-standardised-openapi-3",
+    "focusArea": "apis"
+  },
+  {
+    "id": "rest-api-design-rules",
+    "group": "standards",
+    "title": "REST API Design Rules",
+    "context": "Kadaster, Logius",
+    "summary": "Closely involved in the National API Strategy working group (in the context of DSO, with VNG and others), which became today's national REST API Design Rules, maintained by Logius. Dimitri contributes to their ongoing evolution."
+  },
+  {
+    "id": "schema-design-rules",
+    "group": "standards",
+    "title": "Schema Design Rules",
+    "context": "Knowledge Platform APIs",
+    "summary": "Lead of the Schema Design Rules working group of the Dutch Knowledge Platform APIs (since October 2026)."
+  },
+  {
+    "id": "linked-open-data-for-developers",
+    "group": "standards",
+    "title": "Linked Open Data for developers",
+    "context": "Project lead",
+    "summary": "Concluded that a RESTful JSON(-LD) API is the missing \"6th star\" on Tim Berners-Lee's 5-star open data scheme.",
+    "blogPostId": "apis-missing-link-linked-open-data"
+  },
+  {
+    "id": "api-register",
+    "group": "platforms",
+    "title": "National API register",
+    "context": "Dutch government",
+    "summary": "REST-only and OpenAPI-first. Every API is validated against the REST API Design Rules. Metadata is published as linked data (DCAT-AP-NL 3.0, JSON-LD). Piloted with the City of Amsterdam, among others.",
+    "blogPostId": "new-api-register"
+  },
+  {
+    "id": "schema-register",
+    "group": "platforms",
+    "title": "National schema register",
+    "context": "Dutch government",
+    "summary": "A register of reusable JSON Schemas and OpenAPI components (OAS 3.1).",
+    "blogPostId": "new-schema-register"
+  },
+  {
+    "id": "open-source-register",
+    "group": "platforms",
+    "title": "Open source register",
+    "context": "Dutch government",
+    "summary": "A register of government open source, based on publiccode.yml."
+  },
+  {
+    "id": "developer-platform",
+    "group": "platforms",
+    "title": "An API-first developer platform",
+    "context": "Dutch government",
+    "summary": "Rebuilt a developer platform API-first, with a modular architecture so other government organisations can reuse or federate its components. With an API security architecture proof of concept (an Apache APISIX gateway, with Open Policy Agent and Keycloak providing both read-only API key access and OAuth 2.0) and Kubernetes-based infrastructure as code."
+  },
+  {
+    "id": "dso-portal",
+    "group": "platforms",
+    "title": "Developer and API Portal for the DSO",
+    "context": "Kadaster",
+    "summary": "Project architect of the Developer and API Portal for the Digital System Environment and Planning Act (DSO), the largest government IT programme in the Netherlands. Co-author of the DSO API Strategy.",
+    "blogPostId": "developer-experience-environmental-act"
+  },
+  {
+    "id": "kadaster-apis",
+    "group": "platforms",
+    "title": "APIs for geodata and base registries",
+    "context": "Kadaster",
+    "summary": "API architect: developer-friendly REST APIs and developer portal features for Kadaster's geodata platform and the national base registries."
+  },
+  {
+    "id": "workshops",
+    "group": "advice",
+    "title": "Workshops on the REST API Design Rules and OpenAPI",
+    "summary": "Advice and workshops for KVK (Chamber of Commerce), Justid, PDOK, RVO and DSO."
+  },
+  {
+    "id": "open-education-api",
+    "group": "advice",
+    "title": "Open Education API",
+    "context": "SURF, with Apiwise",
+    "summary": "API design of the Open Education API."
+  },
+  {
+    "id": "opencloudmesh",
+    "group": "advice",
+    "title": "OpenCloudMesh",
+    "context": "GÉANT, with Apiwise",
+    "summary": "Standardising the OpenCloudMesh API for vendor-neutral file sharing between universities worldwide."
+  },
+  {
+    "id": "agentgrid",
+    "group": "ventures",
+    "title": "AgentGrid",
+    "context": "Founder",
+    "status": "in-development",
+    "summary": "A multi-tenant platform of AI agents as serverless A2A (Agent2Agent) microservices: every agent is a separately deployable service that can delegate work to other agents. Being built into a product and put to work for the other ventures, with Brouwtoren as the first tenant.",
+    "links": []
+  },
+  {
+    "id": "beleidssignaal",
+    "group": "ventures",
+    "title": "Beleidssignaal",
+    "context": "Founder",
+    "status": "active",
+    "summary": "Scans Dutch municipal council documents for relevance per client and delivers the signals by email, on a dashboard or by webhook.",
+    "links": [
+      {
+        "label": "beleidssignaal.nl",
+        "url": "https://beleidssignaal.nl",
+        "kind": "website"
+      }
+    ]
+  },
+  {
+    "id": "postcodeapi",
+    "group": "ventures",
+    "title": "PostcodeAPI.nu",
+    "context": "Founder",
+    "summary": "An address and postcode API for developers. Serverless, with infrastructure as code.",
+    "status": "active",
+    "links": [
+      {
+        "label": "postcodeapi.nu",
+        "url": "https://www.postcodeapi.nu",
+        "kind": "website"
+      }
+    ],
+    "blogPostId": "postcode-api-2"
+  },
+  {
+    "id": "brouwtoren",
+    "group": "ventures",
+    "title": "Brouwtoren",
+    "context": "Co-founder",
+    "status": "active",
+    "summary": "Brewpub with its own brewery in Nijmegen, started in 2012 by four friends brewing in Dimitri's living room.",
+    "links": [
+      {
+        "label": "brouwtoren.nl",
+        "url": "https://www.brouwtoren.nl",
+        "kind": "website"
+      }
+    ]
+  },
+  {
+    "id": "apiwatch",
+    "group": "ventures",
+    "title": "apiwatch",
+    "context": "Co-founder",
+    "summary": "Maps an organisation's API landscape and dependencies, and monitors and notifies about maintenance and outages at API providers (API dependency management). Fully serverless with infrastructure as code.",
+    "status": "discontinued",
+    "blogPostId": "why-we-built-apiwatch"
+  },
+  {
+    "id": "saasmanager",
+    "group": "ventures",
+    "title": "saasmanager",
+    "context": "Co-founder",
+    "summary": "Manages SaaS subscriptions, with onboarding and offboarding checklists, seat usage surveys and cost insight. Fully serverless with infrastructure as code.",
+    "status": "discontinued"
+  }
+]

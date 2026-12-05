@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy } from '../lib/data';
+import { href } from '../lib/paths';
+
+const text = copy.pages.notFound;
+---
+
+<Base title={text.title} description={text.description} isIndexable={false}>
+  <div class="container not-found">
+    <p class="not-found__status mono">{text.status}</p>
+    <h1>{text.heading}</h1>
+    <p>
+      {text.bodyBeforeHome} <a href={href('/')}>{text.homeLink}</a>
+      {text.bodyBeforeLlms} <a href={href('/llms.txt')}>llms.txt</a>
+      {text.bodyAfterLlms}
+    </p>
+  </div>
+</Base>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-8);
+  }
+
+  .not-found__status {
+    color: var(--color-primary);
+  }
+</style>

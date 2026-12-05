@@ -1,0 +1,28 @@
+classDiagram
+  direction TD
+  note for Adres "BAG"
+  note for Plaats "CBS"
+  note for Organisatie "TOOI"
+
+  Api --> Organisatie : $ref
+  Organisatie --> Adres : $ref
+  Adres --> Plaats : $ref
+
+  class Organisatie["Organisatie.schema.json"]{
+    string label
+    string uri
+    string type
+    Adres postAdres
+    Adres bezoekAdres
+  }
+  class Adres["Adres.schema.json"]{
+    string straat
+    Plaats plaats
+  }
+  class Plaats["Plaats.schema.json"]{
+    string naam
+  }
+  class Api["openapi.json"] {
+    string naam
+    Organisatie organisatie
+  }

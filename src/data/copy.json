@@ -1,0 +1,173 @@
+{
+  "intro": {
+    "lead": "API standards and AI agents, and the tooling that keeps both in check.",
+    "body": [
+      "vanhees.tech is the company of Dimitri van Hees, who has worked with APIs for twenty years, ten of them designing, standardising and implementing government APIs.",
+      "From developer to head of architecture, Dimitri has stayed hands-on: designing the standards, building the tooling and running it serverless with infrastructure as code. Next to that come ventures of Dimitri's own: PostcodeAPI.nu, Beleidssignaal and AgentGrid, a platform for multi-agent AI. Have a good idea but can't build or market it yourself? Dimitri would like to hear about it; it may well be a match to come on board as a partner.",
+      "And then there is Brouwtoren: a hobby that got out of hand, now a brewpub with its own brewery in Dimitri's beloved hometown Nijmegen."
+    ]
+  },
+  "focus": [
+    {
+      "id": "ai",
+      "title": "AI",
+      "summary": "Agents that apply standards, checked by tools that don't guess.",
+      "points": [
+        "Agentic coding: software development with AI coding agents.",
+        "Multi-agent systems: AI agents as services that delegate work to each other over A2A (Agent2Agent).",
+        "AI for business processes: finding and automating the steps where agents save time.",
+        "Making content agent-friendly, for example with llms.txt."
+      ]
+    },
+    {
+      "id": "apis",
+      "title": "APIs",
+      "summary": "Standards, and the tooling that makes following them the easy path.",
+      "points": [
+        "Standards: OpenAPI, the Dutch REST API Design Rules, JSON Schema.",
+        "Architecture: API-first and event-driven, with webhooks; serverless with infrastructure as code and IAM.",
+        "Developer experience: APIs that are easy to find, understand and use.",
+        "Registers and tooling: linters, validators, generators."
+      ]
+    }
+  ],
+  "machineFriendly": "This site practises what it preaches. Talks and articles are kept as structured data and published as llms.txt, JSON-LD and a small static JSON API with an OpenAPI 3.2 description.",
+  "pages": {
+    "home": {
+      "sections": {
+        "focus": "What vanhees.tech does",
+        "story": "The thread",
+        "talks": "Talks",
+        "blog": "Recent posts"
+      },
+      "more": {
+        "work": "All work and references",
+        "career": "Career",
+        "ventures": "Ventures",
+        "talks": "All talks and slides on GitHub",
+        "blog": "All posts"
+      },
+      "portraitAlt": "Portrait of Dimitri van Hees, smiling, in a navy polo shirt against a grey concrete wall."
+    },
+    "work": {
+      "title": "Work",
+      "description": "What Dimitri van Hees (vanhees.tech) works on: API standards, AI agents and the tooling between them, with skills, references, ventures and career.",
+      "referencesHeading": "References",
+      "readPost": "Read the post",
+      "groups": {
+        "ai": "AI",
+        "standards": "API standards",
+        "platforms": "Registers and platforms",
+        "advice": "Advice and workshops",
+        "ventures": "Ventures"
+      },
+      "intro": "API standards, registers and AI tooling for government and others, the ventures Dimitri founded, and the skills and career behind them.",
+      "careerHeading": "Career",
+      "skillsHeading": "Skills",
+      "venturesHeading": "Ventures"
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Posts by Dimitri van Hees of vanhees.tech on OpenAPI, API registers, linting and AI agents, in English and Dutch.",
+      "intro": "Posts by Dimitri on APIs and AI. Most were first published elsewhere; each copy here links to its original. Every post is available in English and Dutch: one version is the original text, the other a translation made by AI.",
+      "originalLabel": "Original in English",
+      "translatedLabel": "Translated from Dutch by AI",
+      "byline": "By",
+      "and": "and",
+      "firstPublished": "First published on",
+      "readOriginal": "Read the original",
+      "backToIndex": "All posts",
+      "postsHeading": "Posts",
+      "elsewhereHeading": "Elsewhere",
+      "elsewhereNote": "Only at the original publisher.",
+      "relatedWork": "Related work"
+    },
+    "notFound": {
+      "title": "Not found",
+      "description": "This page does not exist.",
+      "status": "404 Not Found",
+      "heading": "No resource at this path.",
+      "bodyBeforeHome": "Try the",
+      "homeLink": "home page",
+      "bodyBeforeLlms": ", or ask for",
+      "bodyAfterLlms": "if you are a machine."
+    },
+    "footer": {
+      "profiles": "Contact & profiles",
+      "machines": "For machines",
+      "colophon": "Built with Astro, no client-side JavaScript.",
+      "styleguide": "Styleguide"
+    }
+  },
+  "ui": {
+    "skipLink": "Skip to content",
+    "navLabel": "Main",
+    "homeLabel": "home",
+    "homeTitle": "Dimitri van Hees, API & AI architect",
+    "nav": {
+      "work": "Work",
+      "blog": "Blog"
+    },
+    "languageLabel": "Language",
+    "languageNames": {
+      "en": "English",
+      "nl": "Nederlands"
+    },
+    "email": "Email",
+    "emailTodo": "Email address",
+    "inLanguage": {
+      "en": "In English",
+      "nl": "In Dutch"
+    },
+    "upcoming": "Upcoming",
+    "alsoAs": "Also as",
+    "status": {
+      "active": "Active",
+      "inDevelopment": "In development",
+      "discontinued": "Discontinued"
+    }
+  },
+  "story": [
+    "One thread runs through all of it: standards that make APIs consistent, and tooling that makes following them the easy path.",
+    "It started with web development at Freshheads, where Dimitri grew from developer to head of architecture. At Kadaster the focus shifted to national standards: OpenAPI on the Dutch \"comply or explain\" list and the REST API Design Rules. Then came the registers and tools that make those standards easy to apply.",
+    "That now includes AI. Agents that write code and APIs need the same standards and the same checks: AI skills let agents apply the standards, and deterministic tools such as validators and linters verify what the agents produce.",
+    "AgentGrid, one of the ventures, brings the two together: a platform of AI agents that is becoming a product and is being put to work for the other ventures."
+  ],
+  "timeline": [
+    {
+      "period": "2023 to now",
+      "title": "Government APIs",
+      "text": "API standards, registers and the tooling around them, plus AI skills and tools that let agents apply those standards. Founded Beleidssignaal and AgentGrid in 2026, next to PostcodeAPI.nu."
+    },
+    {
+      "period": "2020 to 2023",
+      "title": "apiwatch and saasmanager",
+      "text": "Co-founded two SaaS products, fully serverless with infrastructure as code. Both have since stopped."
+    },
+    {
+      "period": "2015 to 2020",
+      "title": "Kadaster",
+      "text": "API architect, and project architect of the developer and API portal for the DSO. Initiated the adoption of OpenAPI 3.x on the Dutch \"comply or explain\" list and was closely involved in the working group that became the national REST API Design Rules."
+    },
+    {
+      "period": "2015 to 2018",
+      "title": "Apiwise",
+      "text": "Co-founded and co-owned a consultancy for API strategy, design and implementation, with clients such as SURF and GÉANT."
+    },
+    {
+      "period": "2012",
+      "title": "Brouwtoren",
+      "text": "Co-founded with three friends, brewing in Dimitri's living room. Now a brewpub with its own brewery in Nijmegen."
+    },
+    {
+      "period": "2005 to 2015",
+      "title": "Freshheads",
+      "text": "Started as a web developer and grew through senior and lead developer into head of architecture, API evangelist and data specialist, leading development teams along the way."
+    },
+    {
+      "period": "Education",
+      "title": "Tilburg University",
+      "text": "Information Management."
+    }
+  ]
+}

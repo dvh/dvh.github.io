@@ -1,0 +1,9 @@
+graph TD
+    A([''Build a government API''])-->SK[/Agent Skill/]-->B[Agent gathers input]
+    U[/User input/]<-->|Feedback|B
+    B<-->|API Search|T1[(Schema Register)]
+    B-->IN[/input.json/]-->C[[OAS Generator]]-->D[/openapi.json/]-->E[[Checker]]
+    ADR[/ADR Ruleset/]-->E
+    E-->|Invalid?|FIX[Agent fixes openapi.json]-->E
+    E-->|Valid?|F[[OpenAPI Generator]]-->G[/Server code/]
+    CG[/Codegen Template/]-->F

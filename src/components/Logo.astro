@@ -1,0 +1,64 @@
+---
+/**
+ * Wordmark: the company name between brackets. Fixed height, width follows the
+ * artwork. textLength pins the text width, so it fits whatever monospace font the
+ * system provides. Every usage goes through this component.
+ */
+import { profile } from '../lib/data';
+
+interface Props {
+  /** Accessible name. Pass an empty string where the surrounding link already names it. */
+  label?: string;
+}
+const { label = profile.company.name } = Astro.props;
+const isDecorative = label === '';
+---
+
+<svg
+  class="logo"
+  viewBox="0 0 176 32"
+  role={isDecorative ? undefined : 'img'}
+  aria-label={isDecorative ? undefined : label}
+  aria-hidden={isDecorative ? 'true' : undefined}
+>
+  <path class="logo__bracket" d="M10 4H4v24h6" />
+  <text
+    class="logo__text"
+    x="88"
+    y="21.5"
+    text-anchor="middle"
+    textLength="136"
+    lengthAdjust="spacingAndGlyphs"
+  >
+    {profile.company.name}
+  </text>
+  <path class="logo__bracket" d="M166 4h6v24h-6" />
+</svg>
+
+<style>
+  .logo {
+    height: var(--logo-height);
+    width: auto;
+    aspect-ratio: 176 / 32;
+  }
+
+  @media (max-width: 30rem) {
+    .logo {
+      height: var(--logo-height-compact);
+    }
+  }
+
+  .logo__bracket {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 3;
+  }
+
+  .logo__text {
+    fill: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.02em;
+  }
+</style>

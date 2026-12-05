@@ -1,0 +1,50 @@
+---
+/**
+ * Section heading with a path-style eyebrow, borrowing the shape of an
+ * OpenAPI path. The eyebrow is decorative; the heading carries the meaning.
+ */
+interface Props {
+  path: string;
+  id: string;
+  level?: 'h1' | 'h2';
+}
+const { path, id, level = 'h2' } = Astro.props;
+const Heading = level;
+---
+
+<div class="section-heading">
+  <p class="section-heading__path" aria-hidden="true">
+    <span class="section-heading__method">GET</span>
+    <span class="section-heading__route">{path}</span>
+  </p>
+  <Heading id={id} class:list={['section-heading__title', `section-heading__title--${level}`]}>
+    <slot />
+  </Heading>
+</div>
+
+<style>
+  .section-heading {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+
+  .section-heading__path {
+    display: flex;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .section-heading__method {
+    color: var(--color-text-muted);
+  }
+
+  .section-heading__route {
+    color: var(--color-primary);
+  }
+
+  .section-heading__title--h1 {
+    font-size: var(--text-3xl);
+  }
+</style>

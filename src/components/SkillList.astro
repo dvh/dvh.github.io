@@ -1,0 +1,37 @@
+---
+/**
+ * Skills as a flat row of tags: names only. Kept apart in style from Chip,
+ * which on the same page stands for a venture's status.
+ */
+interface Props {
+  skills: readonly string[];
+  /** Names the list for screen readers when no heading does. */
+  label?: string;
+  id?: string;
+}
+const { skills, label, id } = Astro.props;
+---
+
+<ul class="skills" role="list" id={id} aria-label={label}>
+  {skills.map((skill) => (
+    <li class="skills__item">{skill}</li>
+  ))}
+</ul>
+
+<style>
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    max-width: var(--measure);
+  }
+
+  .skills__item {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+  }
+</style>

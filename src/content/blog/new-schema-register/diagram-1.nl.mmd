@@ -1,0 +1,8 @@
+flowchart LR
+  api["Api"] -->|$ref| organisation["Organisation"]
+  api -->|$ref| lifecycle["ApiLifecycle"]
+  repository["Repository"] -->|$ref| organisation
+  badRequest["BadRequest"] -->|$ref| problem["ProblemDetails"]
+  openapi["openapi.json"] -.->|$ref| api
+  openapi -.->|$ref| repository
+  openapi -.->|$ref| badRequest

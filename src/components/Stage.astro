@@ -1,0 +1,49 @@
+---
+/**
+ * The backdrop of the top of a page: a precision grid fading out from the top,
+ * with a red glow on the left and green ones on the right. Static. The home page
+ * hero stands on it, and so do the headers of the other pages, so every page
+ * opens the same way.
+ */
+---
+
+<div class="stage">
+  <slot />
+</div>
+
+<style>
+  /* Entry stage: a precision grid fading out from the top, with a red glow behind
+     the name and a green one behind the response panel. */
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .stage::before,
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .stage::before {
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, var(--color-text) 30%, transparent 100%);
+  }
+
+  .stage::after {
+    background:
+      radial-gradient(40rem 28rem at 12% 30%, var(--glow-primary), transparent 70%),
+      radial-gradient(44rem 26rem at 78% 8%, var(--glow-accent), transparent 70%),
+      radial-gradient(36rem 30rem at 88% 70%, var(--glow-accent), transparent 70%);
+    /* Fades out at the bottom, so a short header has no hard edge. */
+    mask-image: linear-gradient(var(--color-text) 55%, transparent);
+  }
+</style>

@@ -1,0 +1,328 @@
+---
+/**
+ * One post in one language. The header says where the text comes from: the
+ * author's original, or an AI translation of it, plus where it was first
+ * published. The author's own text sets its canonical URL to the original, so
+ * search engines treat the publisher's page as the source; a translation is
+ * its own page and canonical to itself.
+ */
+import { getEntry, render } from 'astro:content';
+import Chip from './Chip.astro';
+import Stage from './Stage.astro';
+import Base from '../layouts/Base.astro';
+import {
+  blogIndexPath,
+  blogPostPath,
+  otherLanguage,
+  summarizeMarkdown,
+  type BlogLanguage,
+  type BlogPost,
+} from '../lib/blog';
+import { copies, getLocalizedData, profile } from '../lib/data';
+import { formatPartialDate } from '../lib/dates';
+import { buildBlogPosting } from '../lib/jsonld';
+import { localizedPath } from '../lib/i18n';
+import { absoluteUrl, href } from '../lib/paths';
+
+interface Props {
+  post: BlogPost;
+  language: BlogLanguage;
+}
+const { post, language } = Astro.props;
+const { article } = post;
+const version = post.versions[language];
+const other = otherLanguage(language);
+const text = copies[language].pages.blog;
+const otherText = copies[other].pages.blog;
+
+const entry = await getEntry('blog', version.entryId);
+if (!entry) throw new Error(`Blog entry "${version.entryId}" not found`);
+const { Content } = await render(entry);
+
+const authors = [profile.name, ...article.coAuthors];
+const byline =
+  authors.length > 1
+    ? `${authors.slice(0, -1).join(', ')} ${text.and} ${authors.at(-1)}`
+    : authors[0];
+// The references this post tells the story of, so a reader can go from the post to the work.
+const relatedReferences = getLocalizedData(language).references.filter(
+  (reference) => reference.blogPostId === post.slug,
+);
+// What the post is about, for search results and link previews.
+const description = summarizeMarkdown(entry.body ?? '') || `${text.byline} ${byline}.`;
+---
+
+<Base
+  title={version.title}
+  description={description}
+  lang={language}
+  ogType="article"
+  canonicalUrl={version.isOriginal ? article.url : undefined}
+  translatedPath={`/blog/${post.slug}/`}
+  structuredData={[
+    buildBlogPosting(
+      {
+        article,
+        title: version.title,
+        language,
+        isOriginal: version.isOriginal,
+        url: absoluteUrl(blogPostPath(post.slug, language)),
+      },
+      absoluteUrl('/'),
+    ),
+  ]}
+>
+  <article class="post" aria-labelledby="post-title">
+    <Stage>
+      <div class="container">
+        <header class="post__header">
+          <p class="post__back mono">
+            <a href={href(blogIndexPath(language))}>{text.backToIndex}</a>
+          </p>
+          <h1 id="post-title" class="post__title">
+            {version.title}
+          </h1>
+          <p class="post__byline">
+            <span>{`${text.byline} ${byline}`}</span>
+            {article.date && (
+              <>
+                <span class="visually-hidden">,</span>
+                <time datetime={article.date}>{formatPartialDate(article.date, language)}</time>
+              </>
+            )}
+          </p>
+          <div class="post__provenance">
+            <Chip>{version.isOriginal ? text.originalLabel : text.translatedLabel}</Chip>
+            <p>
+              {text.firstPublished}{' '}
+              <a href={article.url} hreflang={article.language} rel="noopener">
+                {article.publisher}
+              </a>
+            </p>
+            {!version.isOriginal && (
+              <p>
+                <a href={href(blogPostPath(post.slug, other))} hreflang={other} lang={other}>
+                  {otherText.originalLabel}
+                </a>
+              </p>
+            )}
+          </div>
+        </header>
+      </div>
+    </Stage>
+
+    <div class="container">
+      <div class="prose post__body">
+        <Content />
+      </div>
+
+      {relatedReferences.length > 0 && (
+        <aside class="post__related" aria-labelledby="related-work">
+          <h2 id="related-work" class="post__related-title">
+            {text.relatedWork}
+          </h2>
+          <ul role="list">
+            {relatedReferences.map((reference) => (
+              <li>
+                <a href={href(`${localizedPath('/work/', language)}#reference-${reference.id}`)}>
+                  {reference.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      <footer class="post__footer mono">
+        <a href={article.url} hreflang={article.language} rel="noopener">
+          {text.readOriginal}
+          <span aria-hidden="true"> ↗</span>
+        </a>
+        <a href={href(blogIndexPath(language))}>{text.backToIndex}</a>
+      </footer>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post__header {
+    display: grid;
+    padding-top: var(--space-7);
+    gap: var(--space-3);
+    max-width: var(--measure);
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post__back {
+    font-size: var(--text-sm);
+  }
+
+  .post__back a,
+  .post__footer a,
+  .post__provenance a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  /* Article titles are long; at the page-title size they filled the first screen. */
+  .post__title {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .post__byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .post__byline time {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    align-self: center;
+  }
+
+  .post__provenance {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .post__provenance :global(.chip) {
+    white-space: normal;
+  }
+
+  .post__related {
+    max-width: var(--measure);
+    margin-top: var(--space-7);
+  }
+
+  .post__related-title {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-lg);
+  }
+
+  .post__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    max-width: var(--measure);
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+
+  /* Rendered Markdown. Headings start one level down from the post title. */
+  .post__body :global(h2) {
+    margin-top: var(--space-6);
+    font-size: var(--text-2xl);
+  }
+
+  .post__body :global(h3) {
+    margin-top: var(--space-5);
+    font-size: var(--text-xl);
+  }
+
+  .post__body :global(h4) {
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  .post__body :global(ul),
+  .post__body :global(ol) {
+    padding-left: var(--space-5);
+  }
+
+  .post__body :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .post__body :global(blockquote) {
+    padding: var(--space-3) var(--space-4);
+    border-left: var(--rule-width) solid var(--color-primary);
+    background: var(--color-surface);
+  }
+
+  .post__body :global(blockquote > * + *) {
+    margin-top: var(--space-2);
+  }
+
+  .post__body :global(pre) {
+    padding: var(--space-4);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-code-bg);
+    color: var(--color-code-text);
+    font-size: var(--text-sm);
+  }
+
+  .post__body :global(:not(pre) > code) {
+    padding: 0.05em 0.3em;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .post__body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  /* Diagrams are drawn on white; keep that panel in both themes. */
+  .post__body :global(img[src$='.svg']) {
+    padding: var(--space-3);
+    background: var(--color-diagram-bg);
+  }
+
+  .post__body :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .post__body :global(th),
+  .post__body :global(td) {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* Long URLs used as link text would otherwise widen the page on phones. */
+  .post__body :global(a) {
+    overflow-wrap: anywhere;
+  }
+
+  .post__body :global(pre) {
+    --astro-code-foreground: var(--color-code-text);
+    --astro-code-background: var(--color-code-bg);
+    --astro-code-token-keyword: var(--color-code-key);
+    --astro-code-token-constant: var(--color-code-key);
+    --astro-code-token-function: var(--color-code-text);
+    --astro-code-token-parameter: var(--color-code-text);
+    --astro-code-token-string: var(--color-code-success);
+    --astro-code-token-string-expression: var(--color-code-success);
+    --astro-code-token-comment: var(--color-code-punctuation);
+    --astro-code-token-punctuation: var(--color-code-punctuation);
+    --astro-code-token-link: var(--color-code-key);
+  }
+
+  .post__body :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+</style>

@@ -1,0 +1,324 @@
+---
+import ArticleItem from '../components/ArticleItem.astro';
+import Chip from '../components/Chip.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import LinkList from '../components/LinkList.astro';
+import Logo from '../components/Logo.astro';
+import ProfileBlock from '../components/ProfileBlock.astro';
+import ReferenceItem from '../components/ReferenceItem.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SkillList from '../components/SkillList.astro';
+import TalkItem from '../components/TalkItem.astro';
+import Todo from '../components/Todo.astro';
+import Base from '../layouts/Base.astro';
+import { articles, profile, references, talks } from '../lib/data';
+import { todayInAmsterdam } from '../lib/dates';
+
+const today = todayInAmsterdam();
+const COLOR_GROUPS = [
+  {
+    title: 'Colour',
+    names: [
+      'bg',
+      'surface',
+      'text',
+      'text-muted',
+      'primary',
+      'primary-contrast',
+      'accent',
+      'border',
+      'focus',
+    ],
+  },
+  { title: 'Status', names: ['success', 'warning', 'danger', 'info'] },
+  {
+    title: 'Code',
+    names: ['code-bg', 'code-text', 'code-key', 'code-punctuation', 'code-success'],
+  },
+];
+const TEXT_SIZES = ['3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
+const SPACES = [1, 2, 3, 4, 5, 6, 7, 8];
+const RADII = ['sm', 'md', 'lg'];
+const SHADOWS = ['sm', 'md'];
+
+const sampleTalks = talks.filter((talk) =>
+  ['fost-paris-2026', 'fost-munich-2026', 'apidays-nordic-apicon-uk', 'code-for-nl'].includes(
+    talk.id,
+  ),
+);
+const sampleArticles = articles.filter((article) =>
+  ['openlint-replaces-spectral', 'api-lifecycle-end-of-life'].includes(article.id),
+);
+const sampleReferences = references.filter((reference) =>
+  ['openlint', 'workshops'].includes(reference.id),
+);
+---
+
+<Base
+  title="Styleguide"
+  description="Tokens, type scale and components of this site."
+  isIndexable={false}
+>
+  <div class="container page">
+    <SectionHeading path="/styleguide" id="page-title" level="h1">
+      Styleguide
+    </SectionHeading>
+    <p class="measure muted">
+      Every visual value lives in <code>src/styles/tokens.css</code>. Switch your system between
+      dark and light to see both themes. Red marks primary actions and structure, green marks state;
+      neither carries meaning without a text label.
+    </p>
+
+    <section class="block" aria-labelledby="sg-colours">
+      <h2 id="sg-colours">Colours</h2>
+      {COLOR_GROUPS.map((group) => (
+        <>
+          <h3 class="label block__subtitle">{group.title}</h3>
+          <ul class="swatches" role="list">
+            {group.names.map((name) => (
+              <li class="swatch">
+                <span class="swatch__chip" style={`background: var(--color-${name})`} />
+                <code>--color-{name}</code>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </section>
+
+    <section class="block" aria-labelledby="sg-type">
+      <h2 id="sg-type">Typography</h2>
+      <h3 class="label block__subtitle">Headings</h3>
+      <div class="stack">
+        <p class="sample-h1">Heading 1: API-first, by default</p>
+        <p class="sample-h2">Heading 2: A national schema register</p>
+        <p class="sample-h3">Heading 3: Tools in the loop</p>
+      </div>
+      <h3 class="label block__subtitle">Scale</h3>
+      <ul class="stack" role="list">
+        {TEXT_SIZES.map((size) => (
+          <li class="type-row">
+            <code class="type-row__name">--text-{size}</code>
+            <span style={`font-size: var(--text-${size})`}>Design rules for APIs</span>
+          </li>
+        ))}
+      </ul>
+      <h3 class="label block__subtitle">Families</h3>
+      <p>
+        Body and headings: <code>--font-body</code>, <code>--font-heading</code> (system sans).
+      </p>
+      <p class="mono">Metadata and code: --font-mono (system monospace).</p>
+      <h3 class="label block__subtitle">Body text</h3>
+      <div class="prose">
+        <p>
+          Body text at <code>--text-base</code> with <code>--leading-normal</code>, limited to
+          <code>--measure</code>. <a href="#sg-type">An inline link</a> uses the primary colour and
+          an underline, so it is recognisable without colour.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="sg-space">
+      <h2 id="sg-space">Space, radius, shadow</h2>
+      <ul class="stack" role="list">
+        {SPACES.map((step) => (
+          <li class="type-row">
+            <code class="type-row__name">--space-{step}</code>
+            <span class="space-bar" style={`width: var(--space-${step})`} />
+          </li>
+        ))}
+      </ul>
+      <div class="shapes">
+        {RADII.map((radius) => (
+          <div class="shape" style={`border-radius: var(--radius-${radius})`}>
+            <code>--radius-{radius}</code>
+          </div>
+        ))}
+        {SHADOWS.map((shadow) => (
+          <div class="shape" style={`box-shadow: var(--shadow-${shadow})`}>
+            <code>--shadow-{shadow}</code>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="sg-components">
+      <h2 id="sg-components">Components</h2>
+
+      <h3 class="label block__subtitle">Logo (placeholder)</h3>
+      <Logo />
+
+      <h3 class="label block__subtitle">Section heading</h3>
+      <SectionHeading path="/example" id="sg-example">
+        Section title
+      </SectionHeading>
+
+      <h3 class="label block__subtitle">Chips</h3>
+      <p class="row">
+        <Chip>In Dutch</Chip>
+        <Chip variant="upcoming">Upcoming</Chip>
+        <Chip variant="live">Active</Chip>
+        <Todo what="Something still missing" />
+      </p>
+
+      <h3 class="label block__subtitle">Skills</h3>
+      <SkillList skills={profile.skills} />
+
+      <h3 class="label block__subtitle">Link list</h3>
+      <LinkList
+        links={[
+          {
+            label: 'Slides',
+            url: 'https://dvh.github.io/slideshows/apidays-paris',
+            kind: 'slides',
+          },
+          { label: 'Repository', url: 'https://github.com/dvh/slideshows', kind: 'repository' },
+        ]}
+      />
+
+      <h3 class="label block__subtitle">Image frames: 16:9, 4:3, 1:1</h3>
+      <div class="frames">
+        <ImageFrame ratio="16:9" filename="example-16x9.jpg" />
+        <ImageFrame ratio="4:3" filename="example-4x3.jpg" />
+        <ImageFrame ratio="1:1" filename="example-1x1.jpg" />
+      </div>
+
+      <h3 class="label block__subtitle">Profile block</h3>
+      <div class="narrow">
+        <ProfileBlock />
+      </div>
+
+      <h3 class="label block__subtitle">Talk items: upcoming, titled, multiple titles, minimal</h3>
+      {sampleTalks.map((talk) => (
+        <TalkItem talk={talk} today={today} />
+      ))}
+
+      <h3 class="label block__subtitle">Article items: Dutch, unconfirmed title</h3>
+      {sampleArticles.map((article) => (
+        <ArticleItem article={article} />
+      ))}
+
+      <h3 class="label block__subtitle">Reference items: with links, without</h3>
+      <div class="frames">
+        {sampleReferences.map((reference) => (
+          <ReferenceItem reference={reference} />
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-7) 0;
+  }
+
+  .block {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .block__subtitle {
+    margin: var(--space-5) 0 var(--space-3);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .swatch__chip {
+    flex: none;
+    width: var(--space-6);
+    height: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .sample-h1,
+  .sample-h2,
+  .sample-h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .sample-h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .sample-h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .sample-h3 {
+    font-size: var(--text-lg);
+    letter-spacing: normal;
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .type-row__name {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .space-bar {
+    height: var(--space-3);
+    background: var(--color-primary);
+  }
+
+  .shapes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .shape {
+    display: grid;
+    place-items: center;
+    width: 9rem;
+    height: 6rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-size: var(--text-xs);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .frames {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .narrow {
+    max-width: 32rem;
+  }
+</style>

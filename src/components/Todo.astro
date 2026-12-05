@@ -1,0 +1,10 @@
+---
+import Chip from './Chip.astro';
+/** A visible marker for information that is still missing. */
+interface Props {
+  what: string;
+}
+const { what } = Astro.props;
+---
+
+<Chip variant="todo">TODO: {what}</Chip>

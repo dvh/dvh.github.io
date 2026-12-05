@@ -1,0 +1,8 @@
+flowchart RL
+  subgraph s["API register"]
+    B["API"] <--> DB@{ shape: cyl, label: "Database" }
+  end
+
+  A["API register front-end"] <--> B
+  D["External CI/CD pipeline"] <--> B
+  E["External developer portal"] <--> B
