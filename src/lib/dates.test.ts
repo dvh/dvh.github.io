@@ -3,6 +3,7 @@ import {
   compareDatesDescending,
   formatPartialDate,
   formatPeriod,
+  toFullDate,
   isUpcoming,
   todayInAmsterdam,
 } from './dates';
@@ -53,5 +54,13 @@ describe('formatPartialDate in Dutch', () => {
   it('uses Dutch month abbreviations', () => {
     expect(formatPartialDate('2026-03-25', 'nl')).toBe('25 mrt 2026');
     expect(formatPartialDate('2025-10', 'nl')).toBe('okt 2025');
+  });
+});
+
+describe('toFullDate', () => {
+  it('pads a year or month to a full date and says how much is known', () => {
+    expect(toFullDate('2018')).toEqual({ date: '2018-01-01', datePrecision: 'year' });
+    expect(toFullDate('2026-07')).toEqual({ date: '2026-07-01', datePrecision: 'month' });
+    expect(toFullDate('2026-12-03')).toEqual({ date: '2026-12-03', datePrecision: 'day' });
   });
 });

@@ -1,5 +1,2 @@
-import type { APIRoute } from 'astro';
-import { toArticleResource } from '../../lib/api';
-import { articles } from '../../lib/data';
-
-export const GET: APIRoute = () => Response.json(articles.map(toArticleResource));
+// Published before the major version was in the path; kept as a copy of v1.
+export { GET } from './v1/articles.json';

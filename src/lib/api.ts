@@ -1,19 +1,50 @@
 import { z } from 'astro/zod';
+import { toFullDate } from './dates';
 import { articleSchema, talkSchema, type Article, type Talk } from './schemas';
 
+/** The version of the API, in info.version and in the API-Version header. */
+export const API_VERSION = '1.0.0';
+
+/** Where the files are served; the major version is part of the path. */
+export const API_BASE_PATH = '/api/v1';
+
+/**
+ * A full ISO date (format: date) plus its precision, instead of the partial
+ * dates used inside the site: the Dutch API Design Rules require format date.
+ */
+const datedFields = {
+  date: z.iso
+    .date()
+    .optional()
+    .describe('Full date. When only the year or month is known, the first day of it.'),
+  datePrecision: z
+    .enum(['year', 'month', 'day'])
+    .optional()
+    .describe('How much of date is known: the year, the month or the exact day.'),
+};
+
 /** Public shapes: the internal TODO lists are never published. */
-export const talkResourceSchema = talkSchema.omit({ todos: true });
-export const articleResourceSchema = articleSchema.omit({ todos: true });
+export const talkResourceSchema = talkSchema.omit({ todos: true, date: true }).extend(datedFields);
+export const articleResourceSchema = articleSchema
+  .omit({ todos: true, date: true })
+  .extend(datedFields);
 
 export type TalkResource = z.infer<typeof talkResourceSchema>;
 export type ArticleResource = z.infer<typeof articleResourceSchema>;
 
+function withFullDate<T extends { date?: string | undefined }>(
+  item: T,
+): Omit<T, 'date'> & Partial<ReturnType<typeof toFullDate>> {
+  const { date, ...rest } = item;
+  return date ? { ...rest, ...toFullDate(date) } : rest;
+}
+
 export function toTalkResource(talk: Talk): TalkResource {
-  return talkResourceSchema.parse(talk);
+  return talkResourceSchema.parse(withFullDate(talk));
 }
 
 export function toArticleResource(article: Article): ArticleResource {
-  return articleResourceSchema.parse(article);
+  return articleResourceSchema.parse(withFullDate(article));
 }
 
 /**
@@ -47,6 +78,7 @@ function toComponentSchema(schema: z.ZodType, description: string): Record<strin
 
 const collectionResponse = (schemaName: string, description: string): Record<string, unknown> => ({
   description,
+  headers: { 'API-Version': { $ref: '#/components/headers/API-Version' } },
   content: {
     'application/json': {
       schema: { type: 'array', items: { $ref: `#/components/schemas/${schemaName}` } },
@@ -59,21 +91,21 @@ const collectionResponse = (schemaName: string, description: string): Record<str
  * from the same zod schemas that validate the content, so they cannot drift.
  */
 /**
- * `serverUrl` is relative to where the document is served: "." next to the
- * files in /api/, "./api" for the copy at the site root.
+ * `serverUrl` is the absolute https URL of API_BASE_PATH when the site URL is
+ * known; every copy of the document then points at the same files.
  */
-export function buildOpenApiDocument(serverUrl = '.'): Record<string, unknown> {
+export function buildOpenApiDocument(serverUrl: string = API_BASE_PATH): Record<string, unknown> {
   return {
     openapi: '3.2.0',
     info: {
       title: 'vanhees.tech: talks and articles',
-      version: '1.0.0',
+      version: API_VERSION,
       description:
         'A static, read-only API with the talks and articles listed on this site. ' +
         'Files are generated at build time; there are no query parameters.',
-      contact: { name: 'vanhees.tech', url: 'https://vanhees.tech' },
+      contact: { name: 'vanhees.tech', url: 'https://vanhees.tech', email: 'dimitri@vanhees.tech' },
     },
-    servers: [{ url: serverUrl, description: 'Relative to this document' }],
+    servers: [{ url: serverUrl, description: 'Static files, version 1' }],
     paths: {
       '/talks.json': {
         get: {
@@ -100,6 +132,15 @@ export function buildOpenApiDocument(serverUrl = '.'): Record<string, unknown> {
       { name: 'Articles', summary: 'Articles', description: 'Blog posts and articles.' },
     ],
     components: {
+      headers: {
+        // Described as the Design Rules require. The static host (GitHub Pages)
+        // cannot set response headers, so it is not actually sent yet.
+        'API-Version': {
+          description:
+            'Full version of the API. Not sent by the current static host; see info.version.',
+          schema: { type: 'string', example: API_VERSION },
+        },
+      },
       schemas: {
         Talk: toComponentSchema(talkResourceSchema, 'A talk or a group of sessions at one event.'),
         Article: toComponentSchema(articleResourceSchema, 'A published article or blog post.'),

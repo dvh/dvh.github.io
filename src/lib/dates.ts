@@ -56,3 +56,16 @@ export function isUpcoming(date: PartialDate | undefined, today: string): boolea
   if (!date || date.length !== 10) return false;
   return date >= today;
 }
+
+export type DatePrecision = 'year' | 'month' | 'day';
+
+/**
+ * A partial date as a full ISO date plus how much of it is known, for APIs
+ * that need a real date: "2018" -> 2018-01-01 (year), "2026-07" -> 2026-07-01
+ * (month), "2026-12-03" -> 2026-12-03 (day).
+ */
+export function toFullDate(date: PartialDate): { date: string; datePrecision: DatePrecision } {
+  if (date.length === 4) return { date: `${date}-01-01`, datePrecision: 'year' };
+  if (date.length === 7) return { date: `${date}-01`, datePrecision: 'month' };
+  return { date, datePrecision: 'day' };
+}

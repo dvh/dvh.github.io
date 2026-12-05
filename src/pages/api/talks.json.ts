@@ -1,5 +1,2 @@
-import type { APIRoute } from 'astro';
-import { toTalkResource } from '../../lib/api';
-import { talks } from '../../lib/data';
-
-export const GET: APIRoute = () => Response.json(talks.map(toTalkResource));
+// Published before the major version was in the path; kept as a copy of v1.
+export { GET } from './v1/talks.json';

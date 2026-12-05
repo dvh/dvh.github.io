@@ -1,7 +1,2 @@
-import type { APIRoute } from 'astro';
-import { buildOpenApiDocument } from '../../lib/api';
-
-export const GET: APIRoute = () =>
-  new Response(JSON.stringify(buildOpenApiDocument(), null, 2), {
-    headers: { 'Content-Type': 'application/json' },
-  });
+// Published before the major version was in the path; kept as a copy of v1.
+export { GET } from './v1/openapi.json';

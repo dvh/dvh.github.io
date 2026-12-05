@@ -68,8 +68,28 @@ describe('OpenAPI description matches the served JSON', () => {
 
   it('has a server that joins cleanly with the paths', () => {
     const document = buildOpenApiDocument() as { servers: { url: string }[]; paths: object };
-    expect(document.servers[0]?.url).toBe('.');
+    expect(document.servers[0]?.url).toBe('/api/v1');
+    expect(buildOpenApiDocument('https://x.test/api/v1')).toMatchObject({
+      servers: [{ url: 'https://x.test/api/v1' }],
+    });
     expect(Object.keys(document.paths).every((path) => path.startsWith('/'))).toBe(true);
+  });
+
+  it('describes dates as full dates with their precision', () => {
+    const [firstTalk] = talks;
+    if (!firstTalk) throw new Error('No talks to test with');
+    const talk = toTalkResource({ ...firstTalk, date: '2018' });
+    expect(talk).toMatchObject({ date: '2018-01-01', datePrecision: 'year' });
+    expect(componentSchema('Talk').properties['date']).toMatchObject({ format: 'date' });
+  });
+
+  it('describes the API-Version header on every response', () => {
+    const document = buildOpenApiDocument() as {
+      paths: Record<string, { get: { responses: Record<string, { headers?: object }> } }>;
+    };
+    for (const path of Object.values(document.paths)) {
+      expect(path.get.responses['200']?.headers).toHaveProperty('API-Version');
+    }
   });
 
   it('puts no default on a property that is required', () => {

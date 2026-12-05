@@ -33,7 +33,7 @@ const referencesByArea = new Map(
 );
 const upcomingTalks = talks.filter((talk) => isUpcoming(talk.date, today));
 // Upcoming talks first, then the hand-picked highlights; the full list lives in
-// the slides repository and in /api/talks.json.
+// the slides repository and in /api/v1/talks.json.
 const highlightedTalks = [
   ...upcomingTalks,
   ...talks.filter((talk) => talk.isHighlight && !isUpcoming(talk.date, today)),
@@ -150,7 +150,7 @@ const [firstName, ...lastNameParts] = profile.name.split(' ');
       <span class="mono">
         <a href={href('/llms.txt')}>llms.txt</a>
         {', '}
-        <a href={href('/api/openapi.json')}>openapi.json</a>
+        <a href={href('/api/v1/openapi.json')}>openapi.json</a>
       </span>
     </p>
     <p class="section__more">
